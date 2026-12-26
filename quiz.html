@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الفرائض | تصميم بكيل طه مهدي</title>
+    <style>
+        :root {
+            --primary: #0f4c3a;
+            --primary-light: #1a6e56;
+            --gold: #c9a24b;
+            --gold-soft: #fbf5e6;
+            --bg-start: #eaf3ef;
+            --bg-end: #f7f4eb;
+            --text: #1f2933;
+            --muted: #64748b;
+            --success-bg: #e6f7ed;
+            --success-border: #1e8e4e;
+            --error-bg: #fdecec;
+            --error-border: #d93838;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+            color: var(--text);
+            margin: 0;
+            padding: 20px 14px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            max-width: 680px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(15, 76, 58, 0.14);
+            border: 1px solid rgba(201, 162, 75, 0.25);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #fff;
+            padding: 26px 24px 22px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(201, 162, 75, 0.65);
+            color: #f8e7b7;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+            letter-spacing: 0.2px;
+        }
+
+        .header p {
+            margin: 6px 0 0;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .content {
+            padding: 28px 26px;
+        }
+
+        /* شاشة البداية */
+        .start-box {
+            text-align: center;
+        }
+
+        .designer-card {
+            background: var(--gold-soft);
+            border: 1px solid rgba(201, 162, 75, 0.45);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 22px;
+            display: inline-block;
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .designer-card .label {
+            font-size: 12px;
+            color: #8a6d29;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .designer-card .name {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .designer-card .school {
+            font-size: 13px;
+            color: #475569;
+            margin-top: 2px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            background: #f1f5f3;
+            color: var(--primary);
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 600;
+        }
+
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 14px 16px;
+            font-size: 16px;
+            border: 2px solid #d5e0db;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-family: inherit;
+            text-align: center;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .name-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(15, 76, 58, 0.12);
+        }
+
+        .error-msg {
+            color: var(--error-border);
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        /* شريط التقدم واسم الطالب */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f4f8f6;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            border: 1px solid #dfeae4;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .student-badge {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .progress-text {
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e6eeea;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--gold) 100%);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* وسم نوع السؤال */
+        .q-type-badge {
+            display: inline-block;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .q-type-badge.case {
+            background: #e8f3ee;
+            color: var(--primary);
+            border: 1px solid rgba(15, 76, 58, 0.2);
+        }
+
+        .q-type-badge.info {
+            background: var(--gold-soft);
+            color: #8a6d29;
+            border: 1px solid rgba(201, 162, 75, 0.45);
+        }
+
+        /* السؤال والخيارات */
+        .question-text {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: #163027;
+            background: #f2f7f4;
+            padding: 18px 20px;
+            border-right: 5px solid var(--primary);
+            border-radius: 12px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            padding: 15px 18px;
+            font-size: 16px;
+            font-weight: 500;
+            background: #fff;
+            border: 2px solid #dbe4e0;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #eef4f1;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f2f9f6;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(15, 76, 58, 0.08);
+        }
+
+        .option-btn.correct {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+            color: #0e5a2f;
+            font-weight: 700;
+        }
+
+        .option-btn.correct .option-num {
+            background: var(--success-border);
+            color: #fff;
+        }
+
+        .option-btn.wrong {
+            background-color: var(--error-bg);
+            border-color: var(--error-border);
+            color: #8b1e1e;
+        }
+
+        .option-btn.wrong .option-num {
+            background: var(--error-border);
+            color: #fff;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            transform: none;
+        }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 15px 18px;
+            background: var(--gold-soft);
+            border-right: 4px solid var(--gold);
+            border-radius: 10px;
+            display: none;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* الأزرار الرئيسية */
+        .btn-primary {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 18px;
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            box-shadow: 0 6px 16px rgba(15, 76, 58, 0.22);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 9px 20px rgba(15, 76, 58, 0.28);
+        }
+
+        #quiz-box, #result-box, #next-btn {
+            display: none;
+        }
+
+        /* شاشة النتيجة */
+        .result-box {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            margin: 10px auto 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border: 5px solid var(--gold);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(15, 76, 58, 0.2);
+        }
+
+        .score-circle .pct {
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .score-circle .fraction {
+            font-size: 14px;
+            color: #f8e7b7;
+            margin-top: 4px;
+        }
+
+        .result-summary {
+            background: #f5f9f7;
+            border-radius: 14px;
+            padding: 16px;
+            margin: 14px 0;
+            border: 1px solid #dfeae4;
+        }
+
+        .result-summary p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .mistakes-section {
+            text-align: right;
+            margin-top: 24px;
+            border-top: 2px solid #edf2ef;
+            padding-top: 16px;
+        }
+
+        .mistakes-section h3 {
+            color: #8b1e1e;
+            margin-top: 0;
+            font-size: 17px;
+        }
+
+        .mistake-card {
+            background: #fff6f6;
+            border-right: 4px solid var(--error-border);
+            padding: 14px 16px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        .mistake-card p {
+            margin: 4px 0;
+        }
+
+        /* التذييل */
+        .footer {
+            background: #f7faf8;
+            border-top: 1px solid #e6eeea;
+            text-align: center;
+            padding: 14px 18px;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .footer strong {
+            color: var(--primary);
+        }
+
+        @media (max-width: 480px) {
+            .content {
+                padding: 20px 16px;
+            }
+            .header h1 {
+                font-size: 21px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option-btn {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="header-badge">مدارس بلقيس النموذجية</div>
+        <h1>اختبار الفرائض (معلومات ومسائل)</h1>
+        <p>اختبار تفاعلي مع التصحيح الفوري وشرح الحلول</p>
+    </div>
+
+    <div class="content">
+        <!-- شاشة البداية -->
+        <div class="start-box" id="start-box">
+            <div class="designer-card">
+                <div class="label">إعداد وتصميم</div>
+                <div class="name">بكيل طه مهدي</div>
+                <div class="school">من طلاب مدارس بلقيس النموذجية</div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-pill">12 سؤالاً متنوعاً</div>
+                <div class="stat-pill">6 مسائل + 6 معلومات</div>
+                <div class="stat-pill">مراجعة فورية للأخطاء</div>
+            </div>
+
+            <input type="text" id="student-name" class="name-input" placeholder="اكتب اسمك الكامل هنا...">
+            <div id="name-error" class="error-msg">الرجاء إدخال اسم الطالب قبل بدء الاختبار.</div>
+            <button class="btn-primary" onclick="startQuiz()">بدء الاختبار الآن</button>
+        </div>
+
+        <!-- شاشة الاختبار -->
+        <div id="quiz-box">
+            <div class="top-bar">
+                <span class="student-badge" id="display-name">الطالب: </span>
+                <span class="progress-text" id="progress">سؤال 1 من 12</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div id="q-type-badge" class="q-type-badge"></div>
+            <div class="question-text" id="question-text"></div>
+            <div class="options" id="options-container"></div>
+            <div class="explanation" id="explanation-box"></div>
+            <button class="btn-primary" id="next-btn" onclick="nextQuestion()">السؤال التالي</button>
+        </div>
+
+        <!-- شاشة النتيجة -->
+        <div class="result-box" id="result-box">
+            <h2 style="color: var(--primary); margin-top: 0;">النتيجة النهائية</h2>
+            <div class="score-circle">
+                <div class="pct" id="score-pct">0%</div>
+                <div class="fraction" id="score-fraction">0 من 12</div>
+            </div>
+            <div class="result-summary">
+                <p><strong>اسم الطالب:</strong> <span id="result-name"></span></p>
+                <p id="feedback-msg" style="color: var(--muted); font-size: 15px;"></p>
+            </div>
+            <div class="mistakes-section" id="mistakes-section"></div>
+            <button class="btn-primary" onclick="restartQuiz()">إعادة الاختبار</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        تصميم وإعداد: <strong>بكيل طه مهدي</strong> — طلاب مدارس بلقيس النموذجية
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // === أسئلة المعلومات الفقهية (6 أسئلة) ===
+        {
+            type: "info",
+            q: "ما هي أركان الإرث الثلاثة؟",
+            options: [
+                "المورّث، والوارث، والحق الموروث",
+                "الوصية، والتركة، والدّين",
+                "النسب، والنكاح، والولاء",
+            ],
+            ans: 0,
+            exp: "أركان الإرث ثلاثة: المورّث (الميت)، والوارث (الحي المستحق)، والحق الموروث (التركة).",
+        },
+        {
+            type: "info",
+            q: "كم عدد الفروض المقدّرة في كتاب الله تعالى؟",
+            options: [
+                "ستة فروض: (1/2، 1/4، 1/8، 2/3، 1/3، 1/6)",
+                "أربعة فروض فقط",
+                "خمسة فروض فقط",
+            ],
+            ans: 0,
+            exp: "الفروض المقدّرة في القرآن ستة: النصف، والربع، والثمن، والثلثان، والثلث، والسدس.",
+        },
+        {
+            type: "info",
+            q: "ما هو الحق الذي يُقدَّم أولاً عند تقسيم تركة الميت؟",
+            options: [
+                "مؤونة تجهيز الميت وتكفينه",
+                "تنفيذ الوصايا",
+                "قسمة الميراث بين الورثة",
+            ],
+            ans: 0,
+            exp: "الترتيب الصحيح للحقوق المتعلقة بالتركة: تجهيز الميت، ثم سداد الديون، ثم تنفيذ الوصية، ثم الميراث.",
+        },
+        {
+            type: "info",
+            q: "أيٌّ مما يلي يُعد من أسباب الإرث المتفق عليها؟",
+            options: [
+                "النكاح، والولاء، والنسب",
+                "الجوار، والصداقة، والكفالة",
+                "الوصية، والهبة، والوقف",
+            ],
+            ans: 0,
+            exp: "أسباب الإرث المتفق عليها ثلاثة: النسب (القرابة)، والنكاح (الزواج الصحيح)، والولاء.",
+        },
+        {
+            type: "info",
+            q: "من هم الورثة الذين لا يسقطون بحال (لا يحجبهم حجب حرمان أبداً)؟",
+            options: [
+                "الأب، والأم، والابن، والبنت، والزوج، والزوجة",
+                "الأخ الشقيق، والعم، والجد، والجدة",
+                "الأخت الشقيقة، وبنت الابن، والأخ لأم",
+            ],
+            ans: 0,
+            exp: "هؤلاء الستة يُسمون (المُتفق على عدم حجبهم حجب حرمان) وقد يُحجبون حجب نقصان فقط.",
+        },
+        {
+            type: "info",
+            q: "ما الفرق بين (العول) و(الرد) في علم الفرائض؟",
+            options: [
+                "العول زيادة في السهام ونقص في الأنصباء، والرد عكسه",
+                "العول خاص بالذكور والرد خاص بالإناث",
+                "لا فرق بينهما، فكلاهما بمعنى واحد",
+            ],
+            ans: 0,
+            exp: "في العول تزيد الفروض عن أصل المسألة فينقص نصيب كل وارث بنسبة فرضه، وفي الرد تقل الفروض عن أصل المسألة فيُرد الباقي على أصحاب الفروض (عدا الزوجين).",
+        },
+
+        // === المسائل التطبيقية (6 مسائل) ===
+        {
+            type: "case",
+            q: "هلك هالك عن: زوج، وأم، وأخ شقيق.",
+            options: [
+                "الزوج: 1/2 — الأم: 1/3 — الأخ الشقيق: الباقي تعصيباً",
+                "الزوج: 1/4 — الأم: 1/6 — الأخ الشقيق: الباقي تعصيباً",
+                "الزوج: 1/2 — الأم: 1/6 — الأخ الشقيق: الباقي تعصيباً",
+            ],
+            ans: 0,
+            exp: "الزوج له النصف لعدم الفرع الوارث، والأم لها الثلث، والأخ الشقيق عصبة.",
+        },
+        {
+            type: "case",
+            q: "هلك هالك عن: زوجة، وأب، وابن.",
+            options: [
+                "الزوجة: 1/8 — الأب: 1/6 — الابن: الباقي تعصيباً",
+                "الزوجة: 1/4 — الأب: 1/6 — الابن: الباقي تعصيباً",
+                "الزوجة: 1/8 — الأب: 1/3 — الابن: الباقي تعصيباً",
+            ],
+            ans: 0,
+            exp: "الزوجة لها الثمن لوجود الفرع الوارث، والأب له السدس، والابن الباقي.",
+        },
+        {
+            type: "case",
+            q: "هلك هالك عن: بنت، وأخت شقيقة.",
+            options: [
+                "البنت: 1/2 — الأخت الشقيقة: الباقي تعصيباً مع الغير",
+                "البنت: 1/2 — الأخت الشقيقة: 1/3",
+                "البنت: 2/3 — الأخت الشقيقة: 1/6",
+            ],
+            ans: 0,
+            exp: "البنت لها النصف فرضاً، والأخت الشقيقة عصبة مع الغير فتأخذ الباقي.",
+        },
+        {
+            type: "case",
+            q: "هلك هالك عن: زوج، وشقيقتين.",
+            options: [
+                "الزوج: 1/2 — الشقيقتان: 2/3",
+                "الزوج: 1/4 — الشقيقتان: 2/3",
+                "الزوج: 1/2 — الشقيقتان: 1/2",
+            ],
+            ans: 0,
+            exp: "الزوج له النصف لعدم الفرع الوارث، والشقيقتان لهما الثلثان (مسألة عائلة).",
+        },
+        {
+            type: "case",
+            q: "هلك هالك عن: أم، وأخ شقيق، وأخ لأب.",
+            options: [
+                "الأم: 1/6 — الأخ الشقيق: الباقي — الأخ لأب: محجوب",
+                "الأم: 1/3 — الأخ الشقيق: الباقي — الأخ لأب: محجوب",
+                "الأم: 1/6 — الأخ الشقيق: 1/2 — الأخ لأب: 1/6",
+            ],
+            ans: 0,
+            exp: "الأم لها السدس لوجود جمع من الإخوة، والأخ الشقيق يحجب الأخ لأب.",
+        },
+        {
+            type: "case",
+            q: "هلك هالك عن: زوج، وبنت، وابن.",
+            options: [
+                "الزوج: 1/4 — البنت والابن: الباقي تعصيباً للذكر مثل حظ الأنثيين",
+                "الزوج: 1/2 — البنت والابن: الباقي تعصيباً للذكر مثل حظ الأنثيين",
+                "الزوج: 1/4 — البنت: 1/2 — الابن: الباقي",
+            ],
+            ans: 0,
+            exp: "الزوج له الربع لوجود الفرع الوارث، والابن يعصّب البنت فيأخذان الباقي للذكر مثل حظ الأنثيين.",
+        },
+    ];
+
+    let studentName = "";
+    let bank = [];
+    let currentIdx = 0;
+    let score = 0;
+    let mistakes = [];
+
+    function shuffle(array) {
+        return array.sort(() => Math.random() - 0.5);
+    }
+
+    function startQuiz() {
+        const nameInput = document.getElementById("student-name").value.trim();
+        const errorMsg = document.getElementById("name-error");
+
+        if (!nameInput) {
+            errorMsg.style.display = "block";
+            return;
+        }
+        errorMsg.style.display = "none";
+        studentName = nameInput;
+
+        bank = shuffle([...questions]);
+        currentIdx = 0;
+        score = 0;
+        mistakes = [];
+
+        document.getElementById("display-name").textContent = `الطالب: ${studentName}`;
+        document.getElementById("start-box").style.display = "none";
+        document.getElementById("result-box").style.display = "none";
+        document.getElementById("quiz-box").style.display = "block";
+
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const item = bank[currentIdx];
+        document.getElementById("progress").textContent = `سؤال ${currentIdx + 1} من ${bank.length}`;
+        const progressPct = ((currentIdx + 1) / bank.length) * 100;
+        document.getElementById("progress-fill").style.width = `${progressPct}%`;
+
+        const typeBadge = document.getElementById("q-type-badge");
+        if (item.type === "info") {
+            typeBadge.textContent = "معلومة فقهية";
+            typeBadge.className = "q-type-badge info";
+        } else {
+            typeBadge.textContent = "مسألة تطبيقية";
+            typeBadge.className = "q-type-badge case";
+        }
+
+        document.getElementById("question-text").textContent = item.q;
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        const explanationBox = document.getElementById("explanation-box");
+        explanationBox.style.display = "none";
+        document.getElementById("next-btn").style.display = "none";
+
+        const correctText = item.options[item.ans];
+        const shuffledOptions = shuffle([...item.options]);
+
+        shuffledOptions.forEach((optText, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.dataset.value = optText;
+            btn.innerHTML = `<span class="option-num">${idx + 1}</span><span>${optText}</span>`;
+            btn.onclick = () => selectAnswer(btn, optText, correctText, item);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function selectAnswer(selectedBtn, chosenText, correctText, item) {
+        const allBtns = document.querySelectorAll(".option-btn");
+        allBtns.forEach(b => {
+            b.disabled = true;
+            if (b.dataset.value === correctText) {
+                b.classList.add("correct");
+            }
+        });
+
+        const explanationBox = document.getElementById("explanation-box");
+        if (chosenText === correctText) {
+            score++;
+            explanationBox.innerHTML = `<strong>✓ إجابة صحيحة!</strong><br>الشرح: ${item.exp}`;
+        } else {
+            selectedBtn.classList.add("wrong");
+            explanationBox.innerHTML = `<strong>✗ إجابة خاطئة.</strong><br>الشرح: ${item.exp}`;
+            mistakes.push({
+                q: item.q,
+                chosen: chosenText,
+                correct: correctText,
+                exp: item.exp
+            });
+        }
+
+        explanationBox.style.display = "block";
+        const nextBtn = document.getElementById("next-btn");
+        nextBtn.textContent = (currentIdx + 1 < bank.length) ? "السؤال التالي" : "عرض النتيجة النهائية";
+        nextBtn.style.display = "block";
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if (currentIdx < bank.length) {
+            showQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        document.getElementById("quiz-box").style.display = "none";
+        document.getElementById("result-box").style.display = "block";
+
+        const pct = Math.round((score / bank.length) * 100);
+
+        document.getElementById("result-name").textContent = studentName;
+        document.getElementById("score-pct").textContent = `${pct}%`;
+        document.getElementById("score-fraction").textContent = `${score} من ${bank.length}`;
+
+        const mistakesSection = document.getElementById("mistakes-section");
+        mistakesSection.innerHTML = "";
+
+        if (mistakes.length === 0) {
+            document.getElementById("feedback-msg").textContent = "ممتاز! إجابة كاملة دون أي أخطاء.";
+        } else {
+            document.getElementById("feedback-msg").textContent = "أحسنت المحاولة، راجع الأسئلة التي أخطأت فيها بالأسفل:";
+            mistakesSection.innerHTML = "<h3>مراجعة الأخطاء:</h3>";
+            mistakes.forEach((m, idx) => {
+                mistakesSection.innerHTML += `
+                    <div class="mistake-card">
+                        <p><strong>${idx + 1}. السؤال:</strong> ${m.q}</p>
+                        <p><strong>اختيارك:</strong> ${m.chosen}</p>
+                        <p><strong>الصحيح:</strong> ${m.correct}</p>
+                        <p><strong>السبب:</strong> ${m.exp}</p>
+                    </div>
+                `;
+            });
+        }
+    }
+
+    function restartQuiz() {
+        document.getElementById("result-box").style.display = "none";
+        document.getElementById("start-box").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
