@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متن الرحبية (الباب الأول) وحاسبة المواريث المجانية</title>
+    <title>حاسبة المواريث المجانية | منصة الفرائض</title>
     <style>
         :root {
             --primary: #0f4c3a;
@@ -28,7 +28,7 @@
         }
         .container {
             background: #fff;
-            max-width: 900px;
+            max-width: 860px;
             width: 100%;
             border-radius: 20px;
             overflow: hidden;
@@ -55,66 +55,20 @@
         }
         .tab-btn {
             flex: 1;
-            min-width: 130px;
-            padding: 11px 10px;
+            min-width: 110px;
+            padding: 10px 8px;
             border: 1px solid transparent;
             border-radius: 10px;
             background: transparent;
             color: var(--primary);
             font-family: inherit;
-            font-size: 13.5px;
+            font-size: 13px;
             font-weight: 700;
             cursor: pointer;
         }
         .tab-btn.active { background: var(--primary); color: #fff; }
         .content { padding: 20px 16px; }
-        .tab-panel { display: none; }
-        .tab-panel.active { display: block; }
 
-        /* تنسيق دروس الرحبية */
-        .chapter {
-            border: 1px solid #d5e4dc;
-            border-right: 5px solid var(--primary);
-            border-radius: 14px;
-            padding: 18px;
-            margin-bottom: 20px;
-            background: #fcfdfd;
-        }
-        .chapter h2 { margin: 0 0 12px; color: var(--primary); font-size: 18px; }
-        .verse-box {
-            background: var(--gold-soft);
-            border: 1px solid #e7d3a1;
-            border-radius: 10px;
-            padding: 14px 16px;
-            line-height: 2.2;
-            font-weight: 700;
-            color: #4a3a12;
-            margin-bottom: 14px;
-            font-size: 15px;
-            text-align: center;
-        }
-        .sec-title {
-            font-weight: 700;
-            color: var(--primary);
-            margin: 12px 0 6px;
-            font-size: 14.5px;
-        }
-        .box-info {
-            background: #f4f8f6;
-            padding: 12px 14px;
-            border-radius: 8px;
-            font-size: 14px;
-            line-height: 1.85;
-            margin-bottom: 10px;
-        }
-        .vocab-list {
-            margin: 0;
-            padding-right: 18px;
-            line-height: 1.9;
-            font-size: 14px;
-        }
-
-        /* تنسيق الحاسبة */
         .input-group { margin-bottom: 14px; }
         .input-group label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
         input[type="number"], input[type="text"] {
@@ -221,11 +175,11 @@
             color: #475569;
         }
 
+        /* تنسيق الطباعة والحفظ كـ PDF جميل */
         @media print {
             body { background: #fff !important; padding: 0; }
             .container { box-shadow: none !important; border: none !important; max-width: 100%; }
-            .header, .tabs, .input-section, .btn-pdf, .footer, #tab-rahbiyah { display: none !important; }
-            #tab-calc { display: block !important; }
+            .header, .tabs, .input-section, .btn-pdf, .footer { display: none !important; }
             .result-box { display: block !important; border: 2px solid #0f4c3a; margin: 0; padding: 20px; }
             th { background: #0f4c3a !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             .badge-heir, .badge-blocked, .badge-review { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -236,156 +190,51 @@
 
 <div class="container">
     <div class="header">
-        <h1>📖 متن الرحبية وحاسبة المواريث المجانية</h1>
-        <p>الأبيات كاملةً مع شرح الألفاظ والشرح المفصل + حاسبة قسمة التركات (PDF)</p>
+        <h1>🧮 حاسبة المواريث المجانية</h1>
+        <p>اكتب مبلغ التركة وجميع الأشخاص، وسنبيّن لك الوارث والمحجوب والجدول الكامل مع إمكانية الحفظ كـ PDF</p>
     </div>
 
     <div class="tabs">
         <button class="tab-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
-        <button class="tab-btn active" onclick="switchTab('tab-rahbiyah', this)">📖 متن الرحبية (الباب 1)</button>
-        <button class="tab-btn" onclick="switchTab('tab-calc', this)">🧮 الحاسبة المجانية (PDF)</button>
+        <button class="tab-btn" onclick="window.location.href='rahbiyah.html'">📖 دروس الفرائض</button>
+        <button class="tab-btn active">🧮 الحاسبة المجانية</button>
     </div>
 
     <div class="content">
-        <!-- ==================== التبويب الأول: الباب الأول كاملاً ==================== -->
-        <div id="tab-rahbiyah" class="tab-panel active">
-
-            <!-- المقدمة -->
-            <div class="chapter">
-                <h2>أولاً: المقدمة (الأبيات 1 – 16)</h2>
-                <div class="verse-box">
-                    أَوَّلُ مَا نَسْتَفْتِحُ الْمَقَالَا ** بِذِكْرِ حَمْدِ رَبِّنَا تَعَالَى<br>
-                    فَالْحَمْدُ لِلَّهِ عَلَى مَا أَنْعَمَا ** حَمْداً بِهِ يَجْلُو عَنِ الْقَلْبِ الْعَمَى<br>
-                    ثُمَّ الصَّلَاةُ بَعْدُ وَالسَّلَامُ ** عَلَى نَبِيٍّ دِينُهُ الْإِسْلَامُ<br>
-                    مُحَمَّدٍ خَاتَمِ رُسْلِ رَبِّهِ ** وَآلِهِ مِنْ بَعْدِهِ وَصَحْبِهِ<br>
-                    وَنَسْأَلُ اللَّهَ لَنَا الْإِعَانَهْ ** فِيمَا تَوَخَّيْنَا مِنَ الْإِبَانَهْ<br>
-                    عَنْ مَذْهَبِ الْإِمَامِ زَيْدِ الْفَرَضِي ** إِذْ كَانَ ذَاكَ مِنْ أَهَمِّ الْغَرَضِ<br>
-                    عِلْماً بِأَنَّ الْعِلْمَ خَيْرُ مَا سُعِي ** فِيهِ وَأَوْلَى مَا لَهُ الْعَبْدُ دُعِي<br>
-                    وَأَنَّ هَذَا الْعِلْمَ مَخْصُوصٌ بِمَا ** قَدْ شَاعَ فِيهِ عِنْدَ كُلِّ الْعُلَمَا<br>
-                    بِأَنَّهُ أَوَّلُ عِلْمٍ يُفْقَدُ ** فِي الْأَرْضِ حَتَّى لَا يَكَادُ يُوجَدُ<br>
-                    وَأَنَّ زَيْداً خُصَّ لَا مَحَالَهْ ** بِمَا حَبَاهُ خَاتَمُ الرِّسَالَهْ<br>
-                    مِنْ قَوْلِهِ فِي فَضْلِهِ مُنَبِّهَا: ** «أَفْرَضُكُمْ زَيْدٌ» وَنَاهِيكَ بِهَا<br>
-                    فَكَانَ أَوْلَى بِاتِّبَاعِ التَّابِعِي ** لَا سِيَّمَا وَقَدْ نَحَاهُ الشَّافِعِي<br>
-                    فَهَاكَ فِيهِ الْقَوْلَ عَنْ إِيجَازِ ** مُبَرَّأً عَنْ وَصْمَةِ الْأَلْغَازِ
-                </div>
-
-                <div class="sec-title">🔤 شرح الألفاظ:</div>
-                <div class="box-info">
-                    <ul class="vocab-list">
-                        <li><strong>نَسْتَفْتِحُ المقالا:</strong> نبدأ الكلام.</li>
-                        <li><strong>يجلو:</strong> يكشف ويزيل.</li>
-                        <li><strong>توخّينا:</strong> قصدنا وطلبنا.</li>
-                        <li><strong>الإبانة:</strong> الإيضاح والبيان.</li>
-                        <li><strong>الفرضي:</strong> العالم بعلم الفرائض (المواريث)، وهو الصحابي الجليل زيد بن ثابت رضي الله عنه.</li>
-                        <li><strong>حباه:</strong> أعطاه وخصّه.</li>
-                        <li><strong>ناهيك بها:</strong> كافٍ لك هذا المدح والتزكية.</li>
-                        <li><strong>وصمة الألغاز:</strong> عيب الغموض والإبهام.</li>
-                    </ul>
-                </div>
-
-                <div class="sec-title">📚 الشرح المفصل (على منهج د. مصطفى ديب البغا):</div>
-                <div class="box-info">
-                    ابتدأ الناظم رحمه الله منظومته بالبسملة والحمدلة والصلاة على النبي ﷺ وآله وصحبه، تأسياً بالكتاب العزيز والحديث النبوي. ثم بيّن أن غايته من هذا النظم هو توضيح <strong>مذهب الإمام زيد بن ثابت رضي الله عنه</strong> في علم الفرائض، والذي اعتمده الإمام الشافعي رحمه الله.<br>
-                    وذكّر بفضل هذا العلم وأنه من أوائل العلوم التي تُرفع من الأرض عند قلة العلماء. واستدل بقول النبي ﷺ: <strong>«أفرضكم زيد»</strong> [رواه الترمذي وابن ماجه]، ثم وعد القارئ بأن يكون النظم موجزاً، واضحاً، بعيداً عن الغموض.
-                </div>
+        <div class="input-section">
+            <div class="input-group">
+                <label>إجمالي مبلغ التركة (بعد سداد الديون وتنفيذ الوصايا الشرعية):</label>
+                <input type="number" id="estate-amount" placeholder="مثال: 1000000" min="0">
             </div>
 
-            <!-- باب أسباب الميراث -->
-            <div class="chapter">
-                <h2>ثانياً: باب أسباب الميراث (الأبيات 17 – 18)</h2>
-                <div class="verse-box">
-                    أَسْبابُ مِيراثِ الوَرَى ثَلاثَةُ ** كُلٌّ يُفِيدُ رَبَّهُ الوِراثَةُ<br>
-                    وَهْيَ نِكاحٌ وَوَلاءٌ وَنَسَبْ ** ما بَعْدَهُنَّ لِلْمَوارِيثِ سَبَبْ
-                </div>
-
-                <div class="sec-title">🔤 شرح الألفاظ:</div>
-                <div class="box-info">
-                    <ul class="vocab-list">
-                        <li><strong>أسباب:</strong> جمع سبب، وهو ما يلزم من وجوده الوجود ومن عدمه العدم لذاته.</li>
-                        <li><strong>الورى:</strong> الخلق والناس.</li>
-                        <li><strong>ربّه:</strong> صاحبه.</li>
-                        <li><strong>النكاح:</strong> عقد الزوجية الصحيح، ولو لم يحصل دخول أو خلوة.</li>
-                        <li><strong>الولاء:</strong> عصوبة سببها نعمة المعتِق على رقيقه بالعتق.</li>
-                        <li><strong>النسب:</strong> القرابة، ويشمل الأصول (الأب والجد وإن علا) والفروع (الأولاد وإن نزلوا) والحواشي (الإخوة والأعمام).</li>
-                    </ul>
-                </div>
-
-                <div class="sec-title">📚 الشرح المفصل والأدلة:</div>
-                <div class="box-info">
-                    أسباب الميراث المتفق عليها عند الفقهاء ثلاثة فقط، ولا رابع لها عند الجمهور:<br>
-                    1. <strong>النكاح الصحيح:</strong> يرث به كل من الزوجين من الآخر بمجرد العقد الصحيح، لقوله تعالى: ﴿وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ﴾ [النساء: 12]. أما العقد الفاسد أو الباطل فلا توارث فيه.<br>
-                    2. <strong>الولاء:</strong> إذا أعتق شخصٌ عبداً ثم مات العبد وليس له وارث من النسب، ورثه المعتِق بالولاء، لحديث النبي ﷺ: <strong>«إنما الولاء لمن أعتق»</strong> [متفق عليه].<br>
-                    3. <strong>النسب (القرابة):</strong> وهو أقوى الأسباب، لقوله تعالى: ﴿وَأُولُو الْأَرْحَامِ بَعْضُهُمْ أَوْلَىٰ بِبَعْضٍ فِي كِتَابِ اللَّهِ﴾ [الأنفال: 75].
-                </div>
+            <div class="input-group">
+                <label>اسم الميت / عنوان المسألة (اختياري ليظهر في ملف PDF):</label>
+                <input type="text" id="case-title" placeholder="مثال: تركة المرحوم فلان بن فلان">
             </div>
 
-            <!-- باب موانع الميراث -->
-            <div class="chapter">
-                <h2>ثالثاً: باب موانع الميراث (الأبيات 19 – 20)</h2>
-                <div class="verse-box">
-                    وَيَمْنَعُ الشَّخْصَ مِنَ المِيراثِ ** واحِدَةٌ مِنْ عِلَلٍ ثَلاثِ<br>
-                    رِقٌّ وَقَتْلٌ وَاخْتِلافُ دِينِ ** فافْهَمْ فَلَيْسَ الشَّكُّ كَالْيَقِينِ
-                </div>
+            <label style="font-weight:700; color:var(--primary); display:block; margin-bottom:8px;">
+                اكتب جميع الأشخاص الموجودين (الورثة وغيرهم):
+            </label>
+            <div id="heirs-list"></div>
 
-                <div class="sec-title">🔤 شرح الألفاظ:</div>
-                <div class="box-info">
-                    <ul class="vocab-list">
-                        <li><strong>يمنع:</strong> يحرم ويسقط حق الشخص من الإرث مع قيام سببه.</li>
-                        <li><strong>علل:</strong> أسباب وصفات، والمراد هنا الموانع.</li>
-                        <li><strong>رقّ:</strong> العبودية، فالرقيق لا يملك شيئاً.</li>
-                        <li><strong>قتل:</strong> أي قتل الوارث لمورّثه بغير حق.</li>
-                        <li><strong>اختلاف دين:</strong> أن يكون أحدهما مسلماً والآخر غير مسلم.</li>
-                    </ul>
-                </div>
-
-                <div class="sec-title">📚 الشرح المفصل والأدلة والأمثلة:</div>
-                <div class="box-info">
-                    إذا وُجد سبب من أسباب الميراث (كالأبوة أو الزوجية)، لكن وُجد مع ذلك مانع من هذه الموانع الثلاثة، فإن الشخص يُحرم من الميراث كلياً، ويُسمّى وجوده كالعدم (فلا يحجب غيره):<br>
-                    1. <strong>الرق:</strong> لأنه لا يملك، فلو ورث لكان المال لسيده، وليس بين السيد والميت قرابة.<br>
-                    2. <strong>القتل:</strong> لقوله ﷺ: <strong>«ليس للقاتل من الميراث شيء»</strong> [رواه أبو داود]. <em>مثال:</em> إذا قتل الابن أباه طمعاً في ماله، حُرم الابن من التركة تماماً.<br>
-                    3. <strong>اختلاف الدين:</strong> لقوله ﷺ: <strong>«لا يرث المسلم الكافر، ولا الكافر المسلم»</strong> [متفق عليه]. <em>مثال:</em> لو مات مسلم وله أخ غير مسلم، لا يرث الأخ منه شيئاً.
-                </div>
-            </div>
-
+            <button class="btn-add" onclick="addHeirRow()">➕ إضافة شخص آخر</button>
+            <button class="btn-primary" onclick="calculateInheritance()">تحليل الورثة وحساب قسمة التركة</button>
         </div>
 
-        <!-- ==================== التبويب الثاني: الحاسبة المجانية ==================== -->
-        <div id="tab-calc" class="tab-panel">
-            <div class="input-section">
-                <div class="input-group">
-                    <label>إجمالي مبلغ التركة (بعد سداد الديون وتنفيذ الوصايا الشرعية):</label>
-                    <input type="number" id="estate-amount" placeholder="مثال: 1000000" min="0">
-                </div>
-
-                <div class="input-group">
-                    <label>اسم الميت / عنوان المسألة (اختياري ليظهر في ملف PDF):</label>
-                    <input type="text" id="case-title" placeholder="مثال: تركة المرحوم فلان بن فلان">
-                </div>
-
-                <label style="font-weight:700; color:var(--primary); display:block; margin-bottom:8px;">
-                    اكتب جميع الأشخاص الموجودين (الورثة وغيرهم):
-                </label>
-                <div id="heirs-list"></div>
-
-                <button class="btn-add" onclick="addHeirRow()">➕ إضافة شخص آخر</button>
-                <button class="btn-primary" onclick="calculateInheritance()">تحليل الورثة وحساب قسمة التركة</button>
+        <div class="result-box" id="result-box">
+            <div class="pdf-header">
+                <h2>📄 تقرير قسمة التركة الشرعية</h2>
+                <div class="pdf-meta" id="pdf-meta"></div>
             </div>
 
-            <div class="result-box" id="result-box">
-                <div class="pdf-header">
-                    <h2>📄 تقرير قسمة التركة الشرعية</h2>
-                    <div class="pdf-meta" id="pdf-meta"></div>
-                </div>
+            <div class="table-wrap" id="result-table"></div>
 
-                <div class="table-wrap" id="result-table"></div>
+            <div class="note-box">
+                <strong>تنبيه علمي:</strong> هذه الحاسبة تعليمية وإرشادية وفق القواعد العامة لعلم الفرائض (معالجة الفروض، الحجب، والتعصيب). في المسائل الخاصة (مثل: العول المعقد، الرد، الجد مع الإخوة، المناسخات، أو الوصية الواجبة) يُنصح بعرض التقرير على قاضٍ أو مفتٍ مختص.
+            </div>
 
-                <div class="note-box">
-                    <strong>تنبيه علمي:</strong> هذه الحاسبة تعليمية وإرشادية وفق القواعد العامة لعلم الفرائض (معالجة الفروض، الحجب، والتعصيب). في المسائل الخاصة (العول المعقد، الرد، الجد مع الإخوة، المناسخات، أو الوصية الواجبة) يُنصح بعرض التقرير على قاضٍ أو مفتٍ مختص.
-                </div>
-
-                <div style="text-align:center;">
-                    <button class="btn-pdf" onclick="window.print()">📄 حفظ / طباعة التقرير كـ PDF جميل</button>
-                </div>
+            <div style="text-align:center;">
+                <button class="btn-pdf" onclick="window.print()">📄 حفظ / طباعة التقرير كـ PDF جميل</button>
             </div>
         </div>
     </div>
@@ -396,17 +245,10 @@
 </div>
 
 <script>
-function switchTab(id, btn) {
-    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    btn.classList.add('active');
-}
-
 const SUGGESTIONS = [
     "زوج", "زوجة", "أب", "أم", "ابن", "بنت", "ابن ابن", "بنت ابن",
     "جد", "جدة", "أخ شقيق", "أخت شقيقة", "أخ لأب", "أخت لأب", "أخ لأم", "أخت لأم",
-    "عم شقيق", "خال", "خالة", "عمة", "صديق"
+    "عم شقيق", "خال", "خالة", "عمة", "صديق", "جار"
 ];
 
 function addHeirRow(defaultName = '', defaultCount = 1) {
@@ -444,7 +286,9 @@ function calculateInheritance() {
     document.querySelectorAll('.heir-row').forEach(r => {
         const name = r.querySelector('.heir-name').value.trim();
         const cnt = parseInt(r.querySelector('.heir-count').value) || 0;
-        if (name && cnt > 0) counts[name] = (counts[name] || 0) + cnt;
+        if (name && cnt > 0) {
+            counts[name] = (counts[name] || 0) + cnt;
+        }
     });
 
     const hasSon = (counts["ابن"] || 0) > 0;
