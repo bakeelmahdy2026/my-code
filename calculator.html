@@ -3,179 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>حاسبة التركة والدروس المتقدمة | منصة الفرائض الذكية</title>
+    <title>متن الرحبية وحاسبة المواريث المجانية | منصة الفرائض</title>
     <style>
         :root {
             --primary: #0f4c3a;
             --primary-light: #1a6e56;
             --gold: #c9a24b;
-            --gold-dark: #9e7b2d;
             --gold-soft: #fbf5e6;
             --bg-start: #eaf3ef;
             --bg-end: #f7f4eb;
             --text: #1f2933;
-            --muted: #64748b;
-            --success-bg: #e6f7ed;
-            --success-border: #1e8e4e;
-            --error-bg: #fdecec;
-            --error-border: #d93838;
         }
-
         * { box-sizing: border-box; }
-
         body {
             font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
             background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
             color: var(--text);
             margin: 0;
-            padding: 20px 12px 40px;
+            padding: 16px 12px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
         }
-
         .container {
-            background: #ffffff;
-            max-width: 780px;
+            background: #fff;
+            max-width: 900px;
             width: 100%;
             border-radius: 20px;
             overflow: hidden;
             box-shadow: 0 18px 45px rgba(15, 76, 58, 0.14);
             border: 1px solid rgba(201, 162, 75, 0.3);
         }
-
         .header {
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: #fff;
-            padding: 24px 20px 18px;
+            padding: 22px 18px;
             text-align: center;
             border-bottom: 4px solid var(--gold);
         }
+        .header h1 { margin: 0; font-size: 22px; }
+        .header p { margin: 6px 0 0; font-size: 13.5px; color: rgba(255,255,255,0.92); }
 
-        .header-badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(201, 162, 75, 0.7);
-            color: #f8e7b7;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 4px 14px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-        }
-
-        .header h1 { margin: 0; font-size: 24px; }
-        .header p { margin: 6px 0 0; font-size: 13.5px; color: rgba(255, 255, 255, 0.9); }
-
-        .trial-bar {
-            background: var(--gold-soft);
-            border-bottom: 1px solid rgba(201, 162, 75, 0.45);
-            padding: 9px 14px;
-            text-align: center;
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #6b4e16;
-        }
-
-        /* شريط التبويبات والربط */
         .tabs {
             display: flex;
-            flex-wrap: wrap;
             background: #f4f8f6;
             border-bottom: 1px solid #dfeae4;
+            padding: 8px;
+            gap: 8px;
+            flex-wrap: wrap;
         }
-
         .tab-btn {
             flex: 1;
-            min-width: 120px;
-            padding: 13px 6px;
-            border: none;
+            min-width: 130px;
+            padding: 11px 10px;
+            border: 1px solid transparent;
+            border-radius: 10px;
             background: transparent;
+            color: var(--primary);
             font-family: inherit;
             font-size: 13.5px;
             font-weight: 700;
-            color: var(--muted);
             cursor: pointer;
-            border-bottom: 3px solid transparent;
-            transition: all 0.2s;
         }
+        .tab-btn.active { background: var(--primary); color: #fff; }
+        .content { padding: 20px 16px; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
 
-        .tab-btn.active {
-            color: var(--primary);
-            background: #fff;
-            border-bottom-color: var(--gold);
-        }
-
-        .tab-btn.nav-link {
-            background: #eef4f1;
-            color: var(--primary);
-            border-right: 1px solid #dfeae4;
-        }
-
-        .content { padding: 24px 20px; }
-        .panel { display: none; }
-        .panel.active { display: block; }
-
-        /* الحاسبة */
-        .form-group { margin-bottom: 14px; }
-        .form-group label {
-            display: block;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 6px;
-            font-size: 14.5px;
-        }
-
-        .form-control {
+        /* تنسيق الحاسبة */
+        .input-group { margin-bottom: 14px; }
+        .input-group label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+        input[type="number"], input[type="text"] {
             width: 100%;
-            padding: 12px 14px;
-            font-size: 15.5px;
-            border: 2px solid #d5e0db;
+            padding: 11px 12px;
+            border: 1.5px solid #cbd5e1;
             border-radius: 10px;
             font-family: inherit;
+            font-size: 14.5px;
         }
-
-        .form-control:focus { outline: none; border-color: var(--primary); }
-
-        .heirs-grid {
+        .heir-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: 12px;
-            margin: 16px 0;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 8px;
+            margin-bottom: 10px;
+            align-items: center;
         }
-
-        .heir-card {
-            background: #f8fbf9;
-            border: 1px solid #dbe6e1;
-            border-radius: 12px;
-            padding: 12px;
-            text-align: center;
-        }
-
-        .heir-card span {
-            display: block;
-            font-weight: 700;
-            font-size: 14px;
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-
-        .heir-card input[type="number"], .heir-card select {
-            width: 100%;
-            padding: 8px;
-            border: 1.5px solid #cbd5e1;
+        .btn-remove {
+            background: #fdecec;
+            color: #c53030;
+            border: 1px solid #f5b5b5;
             border-radius: 8px;
-            text-align: center;
-            font-family: inherit;
-            font-size: 15px;
+            padding: 10px 12px;
+            cursor: pointer;
+            font-weight: 700;
         }
-
+        .btn-add {
+            background: var(--gold-soft);
+            color: #8a6d29;
+            border: 1.5px dashed var(--gold);
+            border-radius: 10px;
+            padding: 10px;
+            width: 100%;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 14px;
+            font-family: inherit;
+        }
         .btn-primary {
             display: block;
             width: 100%;
             padding: 14px;
-            margin-top: 12px;
             font-size: 16px;
             font-weight: 700;
             color: #fff;
@@ -184,102 +122,109 @@
             border-radius: 12px;
             cursor: pointer;
             font-family: inherit;
-            box-shadow: 0 6px 16px rgba(15, 76, 58, 0.2);
         }
-
-        .btn-gold { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%); }
-        .btn-whatsapp { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
-
-        .result-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 18px;
-            font-size: 14.5px;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .result-table th {
-            background: var(--primary);
+        .btn-pdf {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: 700;
             color: #fff;
-            padding: 11px 10px;
+            background: var(--gold);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
         }
-
-        .result-table td {
-            padding: 10px;
-            border-bottom: 1px solid #e2e8f0;
-            text-align: center;
-        }
-
-        .result-table tr:nth-child(even) { background: #f8fbf9; }
-
-        /* الدروس المتقدمة */
-        .lesson-card {
-            background: #f8fbf9;
-            border: 1px solid #dbe6e1;
-            border-right: 5px solid var(--primary);
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            background: #fdfdfc;
+            border: 2px solid var(--gold);
             border-radius: 14px;
-            padding: 16px 18px;
+            padding: 18px;
+        }
+        .pdf-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
             margin-bottom: 14px;
         }
-
-        .lesson-card h3 { margin: 0 0 8px; color: var(--primary); font-size: 17px; }
-        .lesson-card p { margin: 5px 0; font-size: 14.5px; line-height: 1.7; color: #334155; }
-
-        .pro-badge {
-            display: inline-block;
-            background: var(--gold);
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 2px 8px;
-            border-radius: 999px;
-            margin-right: 6px;
+        .pdf-header h2 { margin: 0; color: var(--primary); font-size: 20px; }
+        .pdf-meta { font-size: 13.5px; color: #475569; margin-top: 4px; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 10px 8px; border: 1px solid #cbd5e1; text-align: center; font-size: 13.5px; }
+        th { background: var(--primary); color: #fff; }
+        .badge-heir { background: #e6f4ee; color: #0f4c3a; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+        .badge-blocked { background: #fdecec; color: #b91c1c; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+        .badge-review { background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+        .note-box {
+            margin-top: 12px;
+            background: #f4f8f6;
+            padding: 10px 12px;
+            border-right: 4px solid var(--primary);
+            border-radius: 8px;
+            font-size: 12.5px;
+            color: #334155;
+            line-height: 1.7;
         }
 
-        /* شاشة الاشتراك */
-        .sub-box {
-            background: var(--gold-soft);
-            border: 2px solid var(--gold);
-            border-radius: 16px;
-            padding: 22px;
-            text-align: center;
-        }
-
-        .price-tag {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--primary);
-            margin: 6px 0;
-        }
-
-        .bank-info {
-            background: #fff;
-            border: 1px dashed var(--gold-dark);
-            border-radius: 12px;
-            padding: 14px;
-            margin: 14px 0;
-            text-align: right;
-            font-size: 14.5px;
-            line-height: 1.9;
-        }
-
-        .locked-overlay {
-            background: #fff6f6;
-            border: 2px dashed var(--error-border);
+        /* تنسيق دروس الرحبية */
+        .chapter {
+            border: 1px solid #d5e4dc;
+            border-right: 5px solid var(--primary);
             border-radius: 14px;
-            padding: 24px;
-            text-align: center;
-            margin-bottom: 16px;
+            padding: 16px;
+            margin-bottom: 18px;
+            background: #fcfdfd;
         }
-
+        .chapter h2 { margin: 0 0 10px; color: var(--primary); font-size: 17.5px; }
+        .verse-box {
+            background: var(--gold-soft);
+            border: 1px solid #e7d3a1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            line-height: 2.1;
+            font-weight: 700;
+            color: #4a3a12;
+            margin-bottom: 12px;
+            font-size: 14.5px;
+        }
+        .sec-title { font-weight: 700; color: var(--primary); margin: 8px 0 4px; font-size: 14px; }
+        .box-info {
+            background: #f4f8f6;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+        }
+        .madhab-box {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
         .footer {
             background: #f7faf8;
             border-top: 1px solid #e6eeea;
             text-align: center;
-            padding: 13px;
+            padding: 12px;
             font-size: 13px;
             color: #475569;
+        }
+
+        @media print {
+            body { background: #fff !important; padding: 0; }
+            .container { box-shadow: none !important; border: none !important; max-width: 100%; }
+            .header, .tabs, .input-section, .btn-pdf, .footer, #tab-rahbiyah { display: none !important; }
+            #tab-calc { display: block !important; }
+            .result-box { display: block !important; border: 2px solid #0f4c3a; margin: 0; padding: 20px; }
+            th { background: #0f4c3a !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .badge-heir, .badge-blocked, .badge-review { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
         }
     </style>
 </head>
@@ -287,322 +232,342 @@
 
 <div class="container">
     <div class="header">
-        <div class="header-badge">منصة الفرائض الذكية — النسخة الاحترافية</div>
-        <h1>حاسبة التركة والدروس المتقدمة جداً</h1>
-        <p>حساب فوري دقيق للمواريث + شرح المسائل المتقدمة (العول، الرد، الغراوين، المناسخات)</p>
+        <h1>📖 متن الرحبية وحاسبة المواريث المجانية</h1>
+        <p>المنظومة الرحبية كاملةً مع الشرح والأدلة + حاسبة قسمة التركات مع حفظ PDF</p>
     </div>
 
-    <div class="trial-bar" id="trial-status">جاري التحقق من حالة الاشتراك...</div>
-
     <div class="tabs">
-        <button class="tab-btn active" data-tab="calculator" onclick="switchTab('calculator')">🧮 حاسبة التركة</button>
-        <button class="tab-btn" data-tab="lessons" onclick="switchTab('lessons')">📚 دروس متقدمة</button>
-        <button class="tab-btn" data-tab="subscribe" onclick="switchTab('subscribe')">💳 الاشتراك (5$)</button>
-        <button class="tab-btn nav-link" onclick="window.location.href='index.html'">📝 الاختبار</button>
-        <button class="tab-btn nav-link" onclick="window.location.href='rahbiyah.html'">📜 الرحبية</button>
+        <button class="tab-btn" onclick="window.location.href='index.html'">🏠 الرئيسية</button>
+        <button class="tab-btn active" onclick="switchTab('tab-rahbiyah', this)">📖 متن الرحبية والشرح</button>
+        <button class="tab-btn" onclick="switchTab('tab-calc', this)">🧮 الحاسبة المجانية (PDF)</button>
     </div>
 
     <div class="content">
-        <!-- 1. حاسبة التركة -->
-        <div id="panel-calculator" class="panel active">
-            <div id="calc-locked" class="locked-overlay" style="display:none;">
-                <h3 style="color:#8b1e1e; margin-top:0;">🔒 انتهت فترة التجربة المجانية (7 أيام)</h3>
-                <p>للاستمرار في استخدام حاسبة التركة والدروس المتقدمة، يرجى تفعيل الاشتراك الشهري (5$).</p>
-                <button class="btn-primary btn-gold" onclick="switchTab('subscribe')">تفعيل الاشتراك الآن</button>
+        <!-- ==================== التبويب الأول: متن الرحبية كاملاً ==================== -->
+        <div id="tab-rahbiyah" class="tab-panel active">
+
+            <div class="chapter">
+                <h2>1. المقدمة وباب أسباب الميراث وموانعه</h2>
+                <div class="verse-box">
+                    أَوَّلُ مَا نَسْتَفْتِحُ الْمَقَالَا ** بِذِكْرِ حَمْدِ رَبِّنَا تَعَالَى<br>
+                    فَالْحَمْدُ لِلَّهِ عَلَى مَا أَنْعَمَا ** حَمْدًا بِهِ يَجْلُو عَنِ الْقَلْبِ الْعَمَى<br>
+                    أَسْبابُ مِيراثِ الوَرَى ثَلاثَةُ ** كُلٌّ يُفِيدُ رَبَّهُ الوِراثَةُ<br>
+                    وَهْيَ نِكاحٌ وَوَلاءٌ وَنَسَبْ ** ما بَعْدَهُنَّ لِلْمَوارِيثِ سَبَبْ<br>
+                    وَيَمْنَعُ الشَّخْصَ مِنَ المِيراثِ ** واحِدَةٌ مِنْ عِلَلٍ ثَلاثِ<br>
+                    رِقٌّ وَقَتْلٌ وَاخْتِلافُ دِينِ ** فافْهَمْ فَلَيْسَ الشَّكُّ كَالْيَقِينِ
+                </div>
+                <div class="sec-title">📚 الشرح المبسط:</div>
+                <div class="box-info">
+                    بدأ الإمام الرحبي بحمد الله، ثم بيّن أن أسباب التوارث المتفق عليها ثلاثة: <strong>النكاح</strong> (الزوجية الصحيحة)، <strong>الولاء</strong> (عتق الرقيق)، و<strong>النسب</strong> (القرابة). وأما موانع الميراث المتفق عليها فثلاثة: <strong>الرق</strong>، <strong>القتل</strong>، و<strong>اختلاف الدين</strong>.
+                </div>
+                <div class="sec-title">📜 الأدلة:</div>
+                <div class="box-info">
+                    • قال تعالى: ﴿وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ﴾ [النساء: 12].<br>
+                    • حديث: <strong>«لا يرث المسلم الكافر، ولا الكافر المسلم»</strong> [متفق عليه].<br>
+                    • حديث: <strong>«ليس للقاتل من الميراث شيء»</strong> [أبو داود].
+                </div>
             </div>
 
-            <div id="calc-area">
-                <div class="form-group">
-                    <label>مبلغ التركة الصافي (بعد الديون والوصية):</label>
-                    <input type="number" id="estate-amount" class="form-control" value="120000" min="0" placeholder="أدخل المبلغ الإجمالي...">
+            <div class="chapter">
+                <h2>2. باب الوارثين من الرجال والنساء</h2>
+                <div class="verse-box">
+                    الوارِثُونَ مِنَ الرِّجالِ عَشَرَةْ ** أَسْماؤُهُمْ مَعْرُوفَةٌ مُشْتَهَرَةْ<br>
+                    الابْنُ وابْنُ الابْنِ مَهْما نَزَلا ** وَالأَبُ وَالْجَدُّ لَهُ وَإِنْ عَلا<br>
+                    وَالأَخُ مِنْ أَيِّ الْجِهاتِ كانَا ** قَدْ أَنْزَلَ اللَّهُ بِهِ الْقُرْآنَا<br>
+                    وابْنُ الأَخِ الْمُدْلِي إِلَيْهِ بِالأَبِ ** فاسْمَعْ مَقالاً لَيْسَ بِالْمُكَذَّبِ<br>
+                    وَالْعَمُّ وابْنُ الْعَمِّ مِنْ أَبِيهِ ** فاشْكُرْ لِذِي الإِيجازِ وَالتَّنْبِيهِ<br>
+                    وَالزَّوْجُ وَالْمُعْتِقُ ذُو الْوَلاءِ ** فَجُمْلَةُ الذُّكُورِ هَؤُلاءِ<br>
+                    وَالوارِثاتُ مِنَ النِّساءِ سَبْعُ ** لَمْ يُعْطِ أُنْثَى غَيْرَهُنَّ الشَّرْعُ<br>
+                    بِنْتٌ وَبِنْتُ ابْنٍ وَأُمٌّ مُشْفِقَةْ ** وَزَوْجَةٌ وَجَدَّةٌ وَمُعْتِقَةْ<br>
+                    وَالأُخْتُ مِنْ أَيِّ الْجِهاتِ كانَتْ ** فَهَذِهِ عِدَّتُهُنَّ بانَتْ
                 </div>
-
-                <div class="heirs-grid">
-                    <div class="heir-card">
-                        <span>الزوج / الزوجة</span>
-                        <select id="spouse">
-                            <option value="none">لا يوجد</option>
-                            <option value="husband">زوج</option>
-                            <option value="wife">زوجة (أو زوجات)</option>
-                        </select>
-                    </div>
-                    <div class="heir-card">
-                        <span>عدد الزوجات</span>
-                        <input type="number" id="wives-count" value="1" min="1" max="4">
-                    </div>
-                    <div class="heir-card">
-                        <span>الأب</span>
-                        <select id="father">
-                            <option value="0">لا يوجد</option>
-                            <option value="1">موجود</option>
-                        </select>
-                    </div>
-                    <div class="heir-card">
-                        <span>الأم</span>
-                        <select id="mother">
-                            <option value="0">لا يوجد</option>
-                            <option value="1">موجودة</option>
-                        </select>
-                    </div>
-                    <div class="heir-card">
-                        <span>عدد الأبناء (ذكور)</span>
-                        <input type="number" id="sons" value="0" min="0">
-                    </div>
-                    <div class="heir-card">
-                        <span>عدد البنات</span>
-                        <input type="number" id="daughters" value="0" min="0">
-                    </div>
-                    <div class="heir-card">
-                        <span>إخوة أشقاء (ذكور)</span>
-                        <input type="number" id="brothers" value="0" min="0">
-                    </div>
-                    <div class="heir-card">
-                        <span>أخوات شقيقات</span>
-                        <input type="number" id="sisters" value="0" min="0">
-                    </div>
+                <div class="sec-title">📚 الشرح المبسط:</div>
+                <div class="box-info">
+                    الوارثون من الرجال <strong>عشرة</strong> على الإجمال (وخمسة عشر على التفصيل)، والوارثات من النساء <strong>سبع</strong> على الإجمال (وعشر على التفصيل). وغير هؤلاء (كالخال، الخالة، العمة، أولاد البنات) ليسوا من أصحاب الفروض ولا العصبات.
                 </div>
-
-                <button class="btn-primary" onclick="calculateInheritance()">⚖️ احسب قسمة التركة الآن</button>
-                <div id="calc-result"></div>
             </div>
+
+            <div class="chapter">
+                <h2>3. باب الفروض المقدرة وأصحاب النصف والربع والثمن</h2>
+                <div class="verse-box">
+                    فَاعْلَمْ بِأَنَّ الإِرْثَ نَوْعانِ هُما ** فَرْضٌ وَتَعْصِيبٌ عَلَى ما قُسِما<br>
+                    وَالْفَرْضُ فِي نَصِّ الْكِتابِ سِتَّةْ ** لا فَرْضَ فِي الإِرْثِ سِواها الْبَتَّةْ<br>
+                    نِصْفٌ وَرُبْعٌ ثُمَّ نِصْفُ الرُّبْعِ ** وَالثُّلْثُ وَالسُّدْسُ بِنَصِّ الشَّرْعِ<br>
+                    وَالثُّلُثانِ وَهُما التَّمامُ ** فَاحْفَظْ فَكُلُّ حافِظٍ إِمامُ<br>
+                    فَالنِّصْفُ فَرْضُ خَمْسَةٍ أَفْرادِ ** الزَّوْجُ وَالأُنْثَى مِنَ الأَوْلادِ<br>
+                    وَبِنْتُ الابْنِ عِنْدَ فَقْدِ الْبِنْتِ ** وَالأُخْتُ فِي مَذْهَبِ كُلِّ مُفْتِي<br>
+                    وَبَعْدَها الأُخْتُ الَّتِي مِنَ الأَبِ ** عِنْدَ انْفِرادِهِنَّ عَنْ مُعَصِّبِ<br>
+                    وَالرُّبْعُ فَرْضُ الزَّوْجِ إِنْ كانَ مَعَهْ ** مِنْ وَلَدِ الزَّوْجَةِ مَنْ قَدْ مَنَعَهْ<br>
+                    وَهُوَ لِكُلِّ زَوْجَةٍ أَوْ أَكْثَرا ** مَعْ عَدَمِ الأَوْلادِ فِيما قُدِّرا<br>
+                    وَالثُّمْنُ لِلزَّوْجَةِ وَالزَّوْجاتِ ** مَعَ الْبَنِينَ أَوْ مَعَ الْبَناتِ
+                </div>
+                <div class="sec-title">📚 الشرح المبسط:</div>
+                <div class="box-info">
+                    <strong>النصف (1/2):</strong> للزوج (عند عدم الفرع الوارث)، البنت، بنت الابن، الأخت الشقيقة، الأخت لأب.<br>
+                    <strong>الربع (1/4):</strong> للزوج (مع الفرع الوارث)، وللزوجة فأكثر (عند عدم الفرع الوارث).<br>
+                    <strong>الثمن (1/8):</strong> للزوجة فأكثر (مع وجود الفرع الوارث).
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h2>4. باب الثلثين والثلث والسدس</h2>
+                <div class="verse-box">
+                    وَالثُّلُثانِ لِلْبَناتِ جَمْعا ** ما زادَ عَنْ واحِدَةٍ فَسَمْعا<br>
+                    وَهُوَ كَذاكَ لِبَناتِ الابْنِ ** فافْهَمْ مَقالِي فَهْمَ صافِي الذِّهْنِ<br>
+                    وَهُوَ لِلأُخْتَيْنِ فَمَا يَزِيدُ ** قَضَى بِهِ الأَحْرارُ وَالْعَبِيدُ<br>
+                    وَالثُّلْثُ فَرْضُ الأُمِّ حَيْثُ لا وَلَدْ ** وَلا مِنَ الإِخْوَةِ جَمْعٌ ذُو عَدَدْ<br>
+                    وَهُوَ لِلاثْنَيْنِ أَوِ اثْنَتَيْنِ ** مِنْ وَلَدِ الأُمِّ بِغَيْرِ مَيْنِ<br>
+                    وَالسُّدْسُ فَرْضُ سَبْعَةٍ مِنَ الْعَدَدْ ** أَبٌ وَأُمٌّ ثُمَّ بِنْتُ ابْنٍ وَجَدْ<br>
+                    وَالأُخْتُ بِنْتُ الأَبِ ثُمَّ الْجَدَّةْ ** وَوَلَدُ الأُمِّ تَمامُ الْعِدَّةْ
+                </div>
+                <div class="sec-title">📜 الأدلة من القرآن:</div>
+                <div class="box-info">
+                    • قال تعالى: ﴿وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُ وَلَدٌ﴾ [النساء: 11].<br>
+                    • قال تعالى: ﴿فَإِن لَّمْ يَكُن لَّهُ وَلَدٌ وَوَرِثَهُ أَبَوَاهُ فَلِأُمِّهِ الثُّلُثُ﴾ [النساء: 11].
+                </div>
+            </div>
+
+            <div class="chapter">
+                <h2>5. باب الحجب والتعصيب والجد مع الإخوة</h2>
+                <div class="verse-box">
+                    وَالْجَدُّ مَحْجُوبٌ عَنِ المِيراثِ ** بِالأَبِ فِي أَحْوالِهِ الثَّلاثِ<br>
+                    وَتَسْقُطُ الْجَدَّاتُ مِنْ كُلِّ جِهَةْ ** بِالأُمِّ فافْهَمْهُ وَقِسْ ما أَشْبَهَهْ<br>
+                    وَهَكَذا ابْنُ الابْنِ بِابْنٍ يَسْقُطُ ** وَالإِخْوَةُ الأَشِقَّاءُ تَسْقُطُ<br>
+                    بِالأَبِ وَالابْنِ وَابْنِهِ فَاعْلَمْهُ ** وَاسْتَمِعْ قَوْلَ الثِّقاتِ تَغْنَمْهُ<br>
+                    وَحُقَّ أَنْ نَشْرَعَ فِي التَّعْصِيبِ ** بِكُلِّ قَوْلٍ مُوجَزٍ مُصِيبِ<br>
+                    فَكُلُّ مَنْ أَحْرَزَ كُلَّ الْمالِ ** مِنَ الْقَراباتِ أَوِ الْمَوالِي<br>
+                    أَوْ كانَ ما يَفْضُلُ بَعْدَ الْفَرْضِ لَهْ ** فَهُوَ أَخُو الْعُصُوبَةِ الْمُفَضَّلَةْ
+                </div>
+                <div class="sec-title">⚖️ مقارنة المذاهب الأربعة (الجد مع الإخوة لغير أم):</div>
+                <div class="madhab-box">
+                    • <strong>الحنفية (رأي أبي بكر الصديق رضي الله عنه):</strong> الجد يحجب جميع الإخوة كالأب.<br>
+                    • <strong>الشافعية والمالكية والحنابلة (رأي زيد بن ثابت رضي الله عنه):</strong> الجد يشارك الإخوة ويُخيَّر بين الأحظ له (المقاسمة أو ثلث الباقي أو سدس جميع المال).
+                </div>
+            </div>
+
         </div>
 
-        <!-- 2. الدروس المتقدمة جداً -->
-        <div id="panel-lessons" class="panel">
-            <div class="lesson-card">
-                <h3>1. باب العَوْل في أصول المسائل <span class="pro-badge">متقدم</span></h3>
-                <p><strong>تعريفه:</strong> زيادة سهام أصحاب الفروض عن أصل المسألة، مما يوجب نقصاناً نسبياً في أنصبة الورثة كلٌّ بقدر سهمه.</p>
-                <p><strong>الأصول التي تعول:</strong> ثلاثة فقط — <strong>6</strong> (تعول إلى 7، 8، 9، 10)، و<strong>12</strong> (تعول إلى 13، 15، 17)، و<strong>24</strong> (تعول إلى 27 فقط في المسألة المنبرية).</p>
-            </div>
-
-            <div class="lesson-card">
-                <h3>2. باب الرَّد على أصحاب الفروض <span class="pro-badge">متقدم</span></h3>
-                <p><strong>تعريفه:</strong> عكس العول؛ وهو نقص سهام الفروض عن أصل المسألة مع عدم وجود عاصب يستحق الباقي.</p>
-                <p><strong>قاعدته:</strong> يُرد الباقي على جميع أصحاب الفروض الموجودين بنسبة فروضهم، <strong>ما عدا الزوجين</strong> فلا يُرد عليهما عند الجمهور.</p>
-            </div>
-
-            <div class="lesson-card">
-                <h3>3. المسألتان العمريتان (الغراوان) <span class="pro-badge">متقدم</span></h3>
-                <p>• <strong>الصورة الأولى:</strong> زوج + أم + أب ← الزوج (النصف)، الأم (ثلث الباقي = سدس الكل)، الأب (الباقي تعصيباً).</p>
-                <p>• <strong>الصورة الثانية:</strong> زوجة + أم + أب ← الزوجة (الربع)، الأم (ثلث الباقي = ربع الكل)، الأب (الباقي تعصيباً).</p>
-            </div>
-
-            <div class="lesson-card">
-                <h3>4. مدخل إلى باب المناسخات وتصحيح الانكسار <span class="pro-badge">متقدم جداً</span></h3>
-                <p><strong>المناسخة:</strong> أن يموت شخص وقبل قسمة تركته يموت أحد ورثته، فنتعامل مع الجامعة بين المسألة الأولى والثانية بتصحيح سهام الميت الثاني بين ورثته الجدد.</p>
-                <p><strong>النسب الأربع في التصحيح:</strong> التماثل، التداخل، التوافق، والتباين.</p>
-            </div>
-        </div>
-
-        <!-- 3. الاشتراك والتفعيل -->
-        <div id="panel-subscribe" class="panel">
-            <div class="sub-box">
-                <h2 style="color:var(--primary); margin-top:0;">الاشتراك في النسخة الاحترافية</h2>
-                <div class="price-tag">5$ / شهرياً</div>
-                <p style="color:#475569; margin:4px 0 12px;">تشمل: حاسبة التركة المفتوحة + جميع الدروس المتقدمة + التحديثات المستمرة</p>
-
-                <div class="bank-info">
-                    <strong>طريقة الدفع (بنك الكريمي - اليمن / السعودية):</strong><br>
-                    • <strong>اسم الحساب:</strong> بكيل طه مهدي (أو اكتب اسمك الكامل هنا)<br>
-                    • <strong>رقم الحساب (ريال يمني / سعودي):</strong> ضع رقم حسابك هنا<br>
-                    • بعد التحويل، أرسل صورة الإيصال عبر واتساب ليصلك <strong>كود التفعيل فوراً</strong>.
+        <!-- ==================== التبويب الثاني: الحاسبة المجانية ==================== -->
+        <div id="tab-calc" class="tab-panel">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>إجمالي مبلغ التركة (بعد سداد الديون وتنفيذ الوصايا الشرعية):</label>
+                    <input type="number" id="estate-amount" placeholder="مثال: 1000000" min="0">
                 </div>
 
-                <button class="btn-primary btn-whatsapp" onclick="sendWhatsApp()">📲 إرسال الإيصال عبر واتساب</button>
+                <div class="input-group">
+                    <label>اسم الميت / عنوان المسألة (اختياري ليظهر في ملف PDF):</label>
+                    <input type="text" id="case-title" placeholder="مثال: تركة المرحوم فلان بن فلان">
+                </div>
 
-                <hr style="border:none; border-top:1px solid rgba(201,162,75,0.4); margin:18px 0;">
+                <label style="font-weight:700; color:var(--primary); display:block; margin-bottom:8px;">
+                    اكتب جميع الأشخاص الموجودين (الورثة وغيرهم):
+                </label>
+                <div id="heirs-list"></div>
 
-                <div class="form-group" style="text-align:center;">
-                    <label>لديك كود تفعيل؟ أدخله هنا:</label>
-                    <input type="text" id="license-input" class="form-control" style="text-align:center;" placeholder="مثال: FRD-PRO-2026">
-                    <button class="btn-primary btn-gold" onclick="activateLicense()">🔓 تفعيل الاشتراك الآن</button>
-                    <p id="license-msg" style="font-weight:700; margin-top:10px;"></p>
+                <button class="btn-add" onclick="addHeirRow()">➕ إضافة شخص آخر</button>
+                <button class="btn-primary" onclick="calculateInheritance()">تحليل الورثة وحساب قسمة التركة</button>
+            </div>
+
+            <div class="result-box" id="result-box">
+                <div class="pdf-header">
+                    <h2>📄 تقرير قسمة التركة الشرعية</h2>
+                    <div class="pdf-meta" id="pdf-meta"></div>
+                </div>
+
+                <div class="table-wrap" id="result-table"></div>
+
+                <div class="note-box">
+                    <strong>تنبيه علمي:</strong> هذه الحاسبة تعليمية وإرشادية وفق القواعد العامة لعلم الفرائض (معالجة الفروض، الحجب، والتعصيب). في المسائل الخاصة (العول المعقد، الرد، الجد مع الإخوة، المناسخات، أو الوصية الواجبة) يُنصح بعرض التقرير على قاضٍ أو مفتٍ مختص.
+                </div>
+
+                <div style="text-align:center;">
+                    <button class="btn-pdf" onclick="window.print()">📄 حفظ / طباعة التقرير كـ PDF جميل</button>
                 </div>
             </div>
         </div>
     </div>
 
     <div class="footer">
-        منصة الفرائض الذكية — إعداد وتصميم: <strong>بكيل طه مهدي</strong>
+        منصة الفرائض التعليمية المجانية — إعداد: <strong>بكيل طه مهدي</strong>
     </div>
 </div>
 
 <script>
-    // ====== نظام التجربة المجانية 7 أيام + كود التفعيل ======
-    const VALID_CODES = ["FRD-PRO-2026", "BKL-2026", "VIP-7788"]; // يمكنك إضافة أو تغيير الأكواد هنا
-    const TRIAL_DAYS = 7;
+function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+}
 
-    function checkSubscription() {
-        const isPro = localStorage.getItem("faraid_pro_active") === "true";
-        const statusBar = document.getElementById("trial-status");
-        const calcLocked = document.getElementById("calc-locked");
-        const calcArea = document.getElementById("calc-area");
+const SUGGESTIONS = [
+    "زوج", "زوجة", "أب", "أم", "ابن", "بنت", "ابن ابن", "بنت ابن",
+    "جد", "جدة", "أخ شقيق", "أخت شقيقة", "أخ لأب", "أخت لأب", "أخ لأم", "أخت لأم",
+    "عم شقيق", "خال", "خالة", "عمة", "صديق"
+];
 
-        if (isPro) {
-            statusBar.innerHTML = "✅ النسخة الاحترافية <strong>مُفعّلة</strong> لديك — أهلاً بك!";
-            statusBar.style.background = "#e6f7ed";
-            statusBar.style.color = "#0e5a2f";
-            calcLocked.style.display = "none";
-            calcArea.style.display = "block";
-            return true;
-        }
+function addHeirRow(defaultName = '', defaultCount = 1) {
+    const list = document.getElementById('heirs-list');
+    if (!document.getElementById('heirs-dl')) {
+        const dl = document.createElement('datalist');
+        dl.id = 'heirs-dl';
+        dl.innerHTML = SUGGESTIONS.map(s => `<option value="${s}">`).join('');
+        document.body.appendChild(dl);
+    }
+    const row = document.createElement('div');
+    row.className = 'heir-row';
+    row.innerHTML = `
+        <input type="text" list="heirs-dl" class="heir-name" placeholder="اكتب الصفة (زوج، أم، ابن، خال...)" value="${defaultName}">
+        <input type="number" class="heir-count" min="1" value="${defaultCount}" placeholder="العدد">
+        <button class="btn-remove" onclick="this.parentElement.remove()">✕</button>
+    `;
+    list.appendChild(row);
+}
 
-        let start = localStorage.getItem("faraid_trial_start");
-        if (!start) {
-            start = Date.now().toString();
-            localStorage.setItem("faraid_trial_start", start);
-        }
+addHeirRow("زوجة", 1);
+addHeirRow("أم", 1);
+addHeirRow("ابن", 1);
+addHeirRow("بنت", 1);
 
-        const daysPassed = (Date.now() - parseInt(start)) / (1000 * 60 * 60 * 24);
-        const daysLeft = Math.max(0, Math.ceil(TRIAL_DAYS - daysPassed));
-
-        if (daysLeft > 0) {
-            statusBar.innerHTML = `🎁 تجربة مجانية متبقية: <strong>${daysLeft} أيام</strong> — بعدها الاشتراك 5$ شهرياً`;
-            calcLocked.style.display = "none";
-            calcArea.style.display = "block";
-            return true;
-        } else {
-            statusBar.innerHTML = "🔒 انتهت فترة التجربة المجانية — يرجى تفعيل الاشتراك للاستمرار";
-            statusBar.style.background = "#fdecec";
-            statusBar.style.color = "#8b1e1e";
-            calcLocked.style.display = "block";
-            calcArea.style.display = "none";
-            return false;
-        }
+function calculateInheritance() {
+    const total = parseFloat(document.getElementById('estate-amount').value);
+    const title = document.getElementById('case-title').value.trim() || 'مسألة ميراث';
+    if (!total || total <= 0) {
+        alert('الرجاء إدخال مبلغ تركة صحيح.');
+        return;
     }
 
-    function activateLicense() {
-        const code = document.getElementById("license-input").value.trim().toUpperCase();
-        const msg = document.getElementById("license-msg");
-        if (VALID_CODES.includes(code)) {
-            localStorage.setItem("faraid_pro_active", "true");
-            msg.style.color = "#1e8e4e";
-            msg.textContent = "✓ تم التفعيل بنجاح! استمتع بجميع المزايا.";
-            checkSubscription();
-        } else {
-            msg.style.color = "#d93838";
-            msg.textContent = "✗ كود التفعيل غير صحيح، تأكد من الكود أو تواصل معنا عبر واتساب.";
-        }
+    const counts = {};
+    document.querySelectorAll('.heir-row').forEach(r => {
+        const name = r.querySelector('.heir-name').value.trim();
+        const cnt = parseInt(r.querySelector('.heir-count').value) || 0;
+        if (name && cnt > 0) counts[name] = (counts[name] || 0) + cnt;
+    });
+
+    const hasSon = (counts["ابن"] || 0) > 0;
+    const hasSonsSon = (counts["ابن ابن"] || 0) > 0;
+    const hasDaughter = (counts["بنت"] || 0) > 0;
+    const hasSonsDaughter = (counts["بنت ابن"] || 0) > 0;
+    const hasMaleDesc = hasSon || hasSonsSon;
+    const hasDesc = hasMaleDesc || hasDaughter || hasSonsDaughter;
+    const hasFather = (counts["أب"] || 0) > 0;
+    const hasMother = (counts["أم"] || 0) > 0;
+    const hasGrandfather = (counts["جد"] || 0) > 0;
+    const totalSiblings = (counts["أخ شقيق"] || 0) + (counts["أخت شقيقة"] || 0) +
+                          (counts["أخ لأب"] || 0) + (counts["أخت لأب"] || 0) +
+                          (counts["أخ لأم"] || 0) + (counts["أخت لأم"] || 0);
+
+    const rows = [];
+    let fixedSum = 0;
+
+    if (counts["زوج"]) {
+        const s = hasDesc ? 1/4 : 1/2; fixedSum += s;
+        rows.push({ name: "زوج", count: counts["زوج"], status: "وارث", reason: hasDesc ? "الربع (1/4) لوجود الفرع الوارث" : "النصف (1/2) لعدم الفرع الوارث", share: s });
+    }
+    if (counts["زوجة"]) {
+        const s = hasDesc ? 1/8 : 1/4; fixedSum += s;
+        rows.push({ name: "زوجة", count: counts["زوجة"], status: "وارث", reason: hasDesc ? "الثمن (1/8) لوجود الفرع الوارث" : "الربع (1/4) لعدم الفرع الوارث", share: s });
+    }
+    if (counts["أم"]) {
+        const s = (hasDesc || totalSiblings >= 2) ? 1/6 : 1/3; fixedSum += s;
+        rows.push({ name: "أم", count: counts["أم"], status: "وارث", reason: (hasDesc || totalSiblings >= 2) ? "السدس (1/6) لوجود فرع وارث أو جمع من الإخوة" : "الثلث (1/3)", share: s });
+    }
+    if (counts["أب"] && hasDesc) {
+        const s = 1/6; fixedSum += s;
+        rows.push({ name: "أب", count: counts["أب"], status: "وارث", reason: "السدس (1/6) فرضاً مع وجود الفرع الوارث", share: s });
+    }
+    if (counts["جد"]) {
+        if (hasFather) rows.push({ name: "جد", count: counts["جد"], status: "محجوب", reason: "محجوب بالأب", share: 0 });
+        else if (hasDesc) { const s = 1/6; fixedSum += s; rows.push({ name: "جد", count: counts["جد"], status: "وارث", reason: "السدس (1/6) عند فقد الأب", share: s }); }
+        else rows.push({ name: "جد", count: counts["جد"], status: "مراجعة", reason: "يرث عند فقد الأب (الباقي تعصيباً أو مع الإخوة)", share: 0 });
+    }
+    if (counts["جدة"]) {
+        if (hasMother) rows.push({ name: "جدة", count: counts["جدة"], status: "محجوب", reason: "محجوبة بالأم", share: 0 });
+        else { const s = 1/6; fixedSum += s; rows.push({ name: "جدة", count: counts["جدة"], status: "وارث", reason: "السدس (1/6) لعدم وجود الأم", share: s }); }
     }
 
-    function sendWhatsApp() {
-        const phone = "9677XXXXXXXX"; // ضع رقم الواتساب الخاص بك هنا
-        const text = encodeURIComponent("السلام عليكم، قمت بتحويل رسوم اشتراك منصة الفرائض الذكية (5$) عبر الكريمي، وأرغب في كود التفعيل.");
-        window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+    const rem = Math.max(0, 1 - fixedSum);
+    if (hasSon && hasDaughter) {
+        const units = counts["ابن"] * 2 + counts["بنت"];
+        rows.push({ name: "ابن", count: counts["ابن"], status: "وارث", reason: "تعصيب بالغير (للذكر مثل حظ الأنثيين)", share: rem * (counts["ابن"] * 2 / units) });
+        rows.push({ name: "بنت", count: counts["بنت"], status: "وارث", reason: "تعصيب بالغير (للذكر مثل حظ الأنثيين)", share: rem * (counts["بنت"] / units) });
+    } else if (hasSon) {
+        rows.push({ name: "ابن", count: counts["ابن"], status: "وارث", reason: "الباقي تعصيباً بالنفس", share: rem });
+    } else if (hasDaughter) {
+        const dShare = counts["بنت"] === 1 ? 1/2 : 2/3;
+        rows.push({ name: "بنت", count: counts["بنت"], status: "وارث", reason: counts["بنت"] === 1 ? "النصف (1/2) فرضاً" : "الثلثان (2/3) فرضاً", share: Math.min(dShare, rem) });
+    } else if (hasFather && !hasDesc) {
+        rows.push({ name: "أب", count: counts["أب"], status: "وارث", reason: "الباقي تعصيباً لعدم الفرع الوارث", share: rem });
     }
 
-    function switchTab(name) {
-        document.querySelectorAll(".tab-btn[data-tab]").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        document.getElementById(`panel-${name}`).classList.add("active");
+    if (counts["ابن ابن"]) {
+        if (hasSon) rows.push({ name: "ابن ابن", count: counts["ابن ابن"], status: "محجوب", reason: "محجوب بالابن", share: 0 });
+        else rows.push({ name: "ابن ابن", count: counts["ابن ابن"], status: "مراجعة", reason: "وارث تعصيباً عند فقد الابن", share: 0 });
+    }
+    if (counts["بنت ابن"]) {
+        if (hasSon) rows.push({ name: "بنت ابن", count: counts["بنت ابن"], status: "محجوب", reason: "محجوبة بالابن", share: 0 });
+        else if ((counts["بنت"] || 0) >= 2 && !hasSonsSon) rows.push({ name: "بنت ابن", count: counts["بنت ابن"], status: "محجوب", reason: "محجوبة لاستيفاء البنات الثلثين", share: 0 });
+        else rows.push({ name: "بنت ابن", count: counts["بنت ابن"], status: "مراجعة", reason: "وارثة (تحتاج مراجعة المعصّب أو تكملة الثلثين)", share: 0 });
     }
 
-    // ====== منطق حاسبة التركة الأساسي ======
-    function calculateInheritance() {
-        const estate = parseFloat(document.getElementById("estate-amount").value) || 0;
-        const spouse = document.getElementById("spouse").value;
-        const wivesCount = Math.max(1, parseInt(document.getElementById("wives-count").value) || 1);
-        const father = document.getElementById("father").value === "1";
-        const mother = document.getElementById("mother").value === "1";
-        const sons = Math.max(0, parseInt(document.getElementById("sons").value) || 0);
-        const daughters = Math.max(0, parseInt(document.getElementById("daughters").value) || 0);
-        const brothers = Math.max(0, parseInt(document.getElementById("brothers").value) || 0);
-        const sisters = Math.max(0, parseInt(document.getElementById("sisters").value) || 0);
-
-        if (estate <= 0) {
-            document.getElementById("calc-result").innerHTML = `<p style="color:#d93838; font-weight:700; text-align:center;">الرجاء إدخال مبلغ تركة صحيح.</p>`;
-            return;
+    ["أخ شقيق", "أخت شقيقة", "أخ لأب", "أخت لأب"].forEach(k => {
+        if (counts[k]) {
+            if (hasMaleDesc || hasFather) rows.push({ name: k, count: counts[k], status: "محجوب", reason: "محجوب بالأب أو الفرع الوارث الذكر", share: 0 });
+            else rows.push({ name: k, count: counts[k], status: "مراجعة", reason: "وارث (يُحدد نصيبه حسب بقية الورثة)", share: 0 });
         }
-
-        const hasChildren = (sons > 0 || daughters > 0);
-        const hasMaleChild = sons > 0;
-        const siblingsCount = brothers + sisters;
-
-        let shares = [];
-        let fixedTotal = 0;
-
-        // الزوج / الزوجة
-        if (spouse === "husband") {
-            const f = hasChildren ? 0.25 : 0.5;
-            shares.push({ name: "الزوج", share: f, note: hasChildren ? "الربع لوجود الفرع الوارث" : "النصف لعدم الفرع الوارث" });
-            fixedTotal += f;
-        } else if (spouse === "wife") {
-            const f = hasChildren ? 0.125 : 0.25;
-            shares.push({ name: `الزوجة (${wivesCount})`, share: f, note: hasChildren ? "الثمن لوجود الفرع الوارث" : "الربع لعدم الفرع الوارث" });
-            fixedTotal += f;
+    });
+    ["أخ لأم", "أخت لأم"].forEach(k => {
+        if (counts[k]) {
+            if (hasDesc || hasFather || hasGrandfather) rows.push({ name: k, count: counts[k], status: "محجوب", reason: "محجوب بالأصل الذكر أو الفرع الوارث", share: 0 });
+            else rows.push({ name: k, count: counts[k], status: "مراجعة", reason: "وارث (السدس للواحد والثلث للاثنين فأكثر)", share: 0 });
         }
+    });
 
-        // المسألتان العمريتان
-        const isUmariyah = (spouse !== "none" && father && mother && !hasChildren && siblingsCount === 0);
-        if (isUmariyah) {
-            const remAfterSpouse = 1 - fixedTotal;
-            const mShare = remAfterSpouse / 3;
-            const fShare = remAfterSpouse - mShare;
-            shares.push({ name: "الأم", share: mShare, note: "ثلث الباقي (مسألة عمرية)" });
-            shares.push({ name: "الأب", share: fShare, note: "الباقي تعصيباً" });
-            fixedTotal = 1;
-        } else {
-            // الأم
-            if (mother) {
-                const mShare = (hasChildren || siblingsCount >= 2) ? (1 / 6) : (1 / 3);
-                shares.push({ name: "الأم", share: mShare, note: (hasChildren || siblingsCount >= 2) ? "السدس فرضاً" : "الثلث فرضاً" });
-                fixedTotal += mShare;
-            }
-            // الأب
-            if (father && hasMaleChild) {
-                shares.push({ name: "الأب", share: 1 / 6, note: "السدس فرضاً لوجود الابن" });
-                fixedTotal += 1 / 6;
-            }
-            // البنات فقط (عند عدم وجود أبناء ذكور)
-            if (daughters > 0 && sons === 0) {
-                const dShare = daughters === 1 ? 0.5 : (2 / 3);
-                shares.push({ name: `البنات (${daughters})`, share: dShare, note: daughters === 1 ? "النصف فرضاً" : "الثلثان فرضاً" });
-                fixedTotal += dShare;
-            }
-
-            // معالجة العول إن زادت الفروض عن 1
-            if (fixedTotal > 1) {
-                shares = shares.map(s => ({ ...s, share: s.share / fixedTotal, note: s.note + " (مع العَوْل)" }));
-                fixedTotal = 1;
-            }
-
-            // الباقي للعصبات
-            let rem = Math.max(0, 1 - fixedTotal);
-            if (rem > 0.0001) {
-                if (hasMaleChild) {
-                    const totalParts = sons * 2 + daughters;
-                    shares.push({ name: `الأبناء (${sons})`, share: rem * (sons * 2 / totalParts), note: "تعصيباً (للذكر مثل حظ الأنثيين)" });
-                    if (daughters > 0) {
-                        shares.push({ name: `البنات (${daughters})`, share: rem * (daughters / totalParts), note: "تعصيباً بالغير" });
-                    }
-                } else if (father) {
-                    shares.push({ name: "الأب", share: rem, note: "الباقي تعصيباً" });
-                } else if (siblingsCount > 0) {
-                    const totalParts = brothers * 2 + sisters;
-                    if (brothers > 0) shares.push({ name: `إخوة أشقاء (${brothers})`, share: rem * (brothers * 2 / totalParts), note: "تعصيباً" });
-                    if (sisters > 0) shares.push({ name: `أخوات شقيقات (${sisters})`, share: rem * (sisters / totalParts), note: hasChildren ? "عصبة مع الغير" : "تعصيباً بالغير" });
-                } else if (shares.length > 0) {
-                    // رد بسيط على غير الزوجين
-                    const nonSpouseTotal = shares.filter(s => !s.name.includes("الزوج")).reduce((a, b) => a + b.share, 0);
-                    if (nonSpouseTotal > 0) {
-                        shares = shares.map(s => !s.name.includes("الزوج") ? { ...s, share: s.share + (rem * s.share / nonSpouseTotal), note: s.note + " + رَدّ" } : s);
-                    }
-                }
-            }
+    const nonHeirs = new Set(["خال", "خالة", "عمة", "صديق", "جار", "ابن بنت", "بنت بنت"]);
+    const handled = new Set(["زوج", "زوجة", "أم", "أب", "ابن", "بنت", "جد", "جدة", "ابن ابن", "بنت ابن", "أخ شقيق", "أخت شقيقة", "أخ لأب", "أخت لأب", "أخ لأم", "أخت لأم"]);
+    Object.keys(counts).forEach(k => {
+        if (!handled.has(k)) {
+            if (nonHeirs.has(k)) rows.push({ name: k, count: counts[k], status: "محجوب", reason: "غير وارث شرعاً (ليس من أصحاب الفروض ولا العصبات)", share: 0 });
+            else rows.push({ name: k, count: counts[k], status: "مراجعة", reason: "يُراجع فيها مختص للتحقق من صفة القرابة", share: 0 });
         }
+    });
 
-        let html = `<table class="result-table"><thead><tr><th>الوارث</th><th>النسبة</th><th>المبلغ المستحق</th><th>السبب الشرعي</th></tr></thead><tbody>`;
-        shares.forEach(s => {
-            const pct = (s.share * 100).toFixed(2);
-            const money = (estate * s.share).toLocaleString("en-US", { maximumFractionDigits: 2 });
-            html += `<tr><td><strong>${s.name}</strong></td><td>${pct}%</td><td><strong>${money}</strong></td><td>${s.note}</td></tr>`;
-        });
-        html += `</tbody></table>`;
-        document.getElementById("calc-result").innerHTML = html;
-    }
+    const totalShare = rows.reduce((s, x) => s + x.share, 0);
+    const scale = totalShare > 1 ? (1 / totalShare) : 1;
 
-    checkSubscription();
+    document.getElementById('pdf-meta').innerHTML = `<strong>${title}</strong> &nbsp;|&nbsp; إجمالي التركة: <strong>${total.toLocaleString()}</strong> &nbsp;|&nbsp; التاريخ: ${new Date().toLocaleDateString('ar-YE')}`;
+
+    let html = `<table>
+        <tr>
+            <th>الشخص / الصفة</th>
+            <th>العدد</th>
+            <th>الحالة</th>
+            <th>السبب / الدليل المختصر</th>
+            <th>الإجمالي</th>
+            <th>نصيب الفرد</th>
+        </tr>`;
+
+    rows.forEach(r => {
+        const badge = r.status === "وارث" ? `<span class="badge-heir">وارث ✓</span>` :
+                      r.status === "محجوب" ? `<span class="badge-blocked">لا يرث / محجوب</span>` :
+                      `<span class="badge-review">يحتاج مراجعة</span>`;
+        const amt = total * r.share * scale;
+        const per = r.count > 0 ? amt / r.count : 0;
+        html += `<tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.count}</td>
+            <td>${badge}</td>
+            <td style="text-align:right;">${r.reason}</td>
+            <td>${r.share > 0 ? amt.toFixed(2) : '-'}</td>
+            <td>${r.share > 0 ? per.toFixed(2) : '-'}</td>
+        </tr>`;
+    });
+    html += `</table>`;
+
+    document.getElementById('result-table').innerHTML = html;
+    document.getElementById('result-box').style.display = 'block';
+}
 </script>
-
 </body>
 </html>
