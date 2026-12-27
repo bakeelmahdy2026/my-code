@@ -188,9 +188,29 @@
             border: 1px solid #d5e4dc;
             border-radius: 14px;
             padding: 18px;
-            margin-top: 16px;
         }
-        .quiz-section h4 { margin: 0 0 14px; color: var(--primary); font-size: 17px; }
+        .quiz-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .quiz-header-bar h4 { margin: 0; color: var(--primary); font-size: 17px; }
+        .btn-back-lesson {
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            background: #fff;
+            border: 1.5px solid var(--primary);
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-back-lesson:hover { background: #e8f3ee; }
+
         .mini-q {
             background: #fff;
             border: 1px solid #e2e8f0;
@@ -522,6 +542,7 @@ const LESSONS = [
 
 let completedLessons = JSON.parse(localStorage.getItem('rahbiyah_completed') || '[]');
 let currentLessonIdx = 0;
+let currentMode = 'lesson'; // 'lesson' أو 'quiz'
 let userAnswers = {};
 
 function switchTab(tab) {
@@ -554,6 +575,7 @@ function renderLessonsNav() {
                 return;
             }
             currentLessonIdx = i;
+            currentMode = 'lesson';
             userAnswers = {};
             renderLessonsNav();
             renderLessonContent(i);
@@ -565,34 +587,59 @@ function renderLessonsNav() {
 function renderLessonContent(i) {
     const l = LESSONS[i];
     const display = document.getElementById('lesson-display');
-    let qHtml = '';
-    l.quiz.forEach((qItem, qIdx) => {
-        let optsHtml = qItem.opts.map((opt, oIdx) => `
-            <button class="mini-opt" id="opt-${qIdx}-${oIdx}" onclick="selectMiniOpt(${qIdx}, ${oIdx})">${opt}</button>
-        `).join('');
-        qHtml += `
-            <div class="mini-q">
-                <div class="mini-q-title">${qIdx + 1}. ${qItem.q}</div>
-                ${optsHtml}
+    const isDone = completedLessons.includes(i);
+
+    if (currentMode === 'lesson') {
+        // عرض الدرس فقط بدون الاختبار
+        display.innerHTML = `
+            <div class="lesson-card">
+                <h3>${l.title} ${isDone ? '<span style="color:#1e8e4e;font-size:14px;">(تم الاجتياز ✅)</span>' : ''}</h3>
+                <div class="verse-box">${l.verse}</div>
+                ${l.body}
+                <div class="madhahib-box">${l.madhahib}</div>
+                <button class="btn-primary" onclick="openLessonQuiz(${i})">📝 انتهيت من المذاكرة — ابدأ اختبار الدرس (10 أسئلة)</button>
             </div>
         `;
-    });
+    } else {
+        // عرض الاختبار فقط مع زر الرجوع للدرس
+        let qHtml = '';
+        l.quiz.forEach((qItem, qIdx) => {
+            let optsHtml = qItem.opts.map((opt, oIdx) => `
+                <button class="mini-opt" id="opt-${qIdx}-${oIdx}" onclick="selectMiniOpt(${qIdx}, ${oIdx})">${opt}</button>
+            `).join('');
+            qHtml += `
+                <div class="mini-q">
+                    <div class="mini-q-title">${qIdx + 1}. ${qItem.q}</div>
+                    ${optsHtml}
+                </div>
+            `;
+        });
 
-    const isDone = completedLessons.includes(i);
-    display.innerHTML = `
-        <div class="lesson-card">
-            <h3>${l.title} ${isDone ? '<span style="color:#1e8e4e;font-size:14px;">(تم الاجتياز ✅)</span>' : ''}</h3>
-            <div class="verse-box">${l.verse}</div>
-            ${l.body}
-            <div class="madhahib-box">${l.madhahib}</div>
-        </div>
-        <div class="quiz-section">
-            <h4>📝 اختبار الدرس ${i + 1} (10 أسئلة — النجاح من 7/10 لفتح الدرس التالي)</h4>
-            ${qHtml}
-            <button class="btn-primary" onclick="checkLessonQuiz(${i})">تصحيح الإجابات واجتياز الدرس</button>
-            <div id="lesson-alert" class="alert-box"></div>
-        </div>
-    `;
+        display.innerHTML = `
+            <div class="quiz-section">
+                <div class="quiz-header-bar">
+                    <h4>📝 اختبار ${l.title} (النجاح من 7/10)</h4>
+                    <button class="btn-back-lesson" onclick="backToLesson(${i})">↩️ العودة إلى الدرس</button>
+                </div>
+                ${qHtml}
+                <button class="btn-primary" onclick="checkLessonQuiz(${i})">تصحيح الإجابات واجتياز الدرس</button>
+                <div id="lesson-alert" class="alert-box"></div>
+            </div>
+        `;
+    }
+}
+
+function openLessonQuiz(i) {
+    currentMode = 'quiz';
+    userAnswers = {};
+    renderLessonContent(i);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToLesson(i) {
+    currentMode = 'lesson';
+    renderLessonContent(i);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function selectMiniOpt(qIdx, oIdx) {
@@ -647,6 +694,7 @@ function checkLessonQuiz(i) {
 
 function goToLesson(idx) {
     currentLessonIdx = idx;
+    currentMode = 'lesson';
     userAnswers = {};
     renderLessonsNav();
     renderLessonContent(idx);
@@ -722,6 +770,6 @@ function submitFinalExam() {
 
 renderLessonsNav();
 renderLessonContent(0);
-عن</script>
+</script>
 </body>
 </html>
