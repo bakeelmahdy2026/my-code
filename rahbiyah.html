@@ -61,7 +61,6 @@
         .header h1 { margin: 0; font-size: 23px; }
         .header p { margin: 6px 0 0; font-size: 13.5px; color: rgba(255,255,255,0.9); }
 
-        /* شريط التنقل بين الصفحات الثلاث */
         .tabs {
             display: flex;
             background: #f4f8f6;
@@ -100,7 +99,6 @@
         .panel { display: none; }
         .panel.active { display: block; }
 
-        /* شريط تقدم الدروس */
         .progress-summary {
             background: #f2f7f4;
             border: 1px solid #d5e4dc;
@@ -117,7 +115,6 @@
             color: var(--primary);
         }
 
-        /* خريطة الدروس */
         .lessons-nav {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -141,7 +138,6 @@
         .lesson-step.current { background: var(--primary); color: #fff; border-color: var(--primary); }
         .lesson-step.locked { background: #f1f5f9; color: #94a3b8; border-color: #cbd5e1; cursor: not-allowed; }
 
-        /* بطاقة الدرس */
         .lesson-card {
             background: #fff;
             border: 1px solid #dfeae4;
@@ -187,7 +183,6 @@
             margin-top: 6px;
         }
 
-        /* اختبار الدرس (10 أسئلة) */
         .quiz-section {
             background: #f8faf9;
             border: 1px solid #d5e4dc;
@@ -227,3 +222,506 @@
             display: block;
             width: 100%;
             padding: 14px;
+            margin-top: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            box-shadow: 0 6px 15px rgba(15,76,58,0.2);
+        }
+        .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; box-shadow: none; }
+        .btn-gold { background: linear-gradient(135deg, #c9a24b 0%, #9e7b2d 100%); }
+
+        .alert-box {
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-top: 12px;
+            font-size: 14.5px;
+            font-weight: 700;
+            display: none;
+        }
+        .alert-box.success { display: block; background: var(--success-bg); color: #0e5a2f; border: 1px solid var(--success-border); }
+        .alert-box.error { display: block; background: var(--error-bg); color: #8b1e1e; border: 1px solid var(--error-border); }
+
+        .name-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 13px 16px;
+            font-size: 15px;
+            border: 2px solid #d5e0db;
+            border-radius: 12px;
+            margin: 10px auto;
+            display: block;
+            text-align: center;
+            font-family: inherit;
+        }
+        .cert-wrapper { display: none; margin-top: 16px; }
+        .certificate {
+            border: 10px double var(--primary);
+            outline: 3px solid var(--gold);
+            outline-offset: -16px;
+            padding: 34px 24px;
+            text-align: center;
+            background: #fffdf8;
+            border-radius: 10px;
+        }
+        .certificate h2 { color: var(--primary); font-size: 26px; margin: 0 0 8px; }
+        .cert-name { font-size: 24px; font-weight: 800; color: #8a6d29; border-bottom: 2px dashed var(--gold); display: inline-block; padding: 4px 24px; margin: 12px 0; }
+        .footer {
+            background: #f7faf8;
+            border-top: 1px solid #e6eeea;
+            text-align: center;
+            padding: 13px;
+            font-size: 13px;
+            color: #475569;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; border: none; max-width: 100%; }
+            .header, .tabs, .footer, .no-print, #lessons-panel, #exam-start-box, #exam-quiz-box { display: none !important; }
+            #exam-panel { display: block !important; }
+            .cert-wrapper { display: block !important; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="header-badge">منظومة متن الرحبية في علم الفرائض</div>
+        <h1>دروس متن الرحبية (حتى باب الحجب)</h1>
+        <p>شروح مؤصلة مع أقوال المذاهب الأربعة + 10 أسئلة لكل درس لاجتيازه</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" id="tab-lessons" onclick="switchTab('lessons')">1. الدروس (6 دروس)</button>
+        <button class="tab-btn" id="tab-exam" onclick="switchTab('exam')">2. اختبار الشهادة (20 سؤالاً)</button>
+        <button class="tab-btn calc-link" onclick="window.location.href='calculator.html'">🧮 الحاسبة (5$)</button>
+        <button class="tab-btn" onclick="window.location.href='index.html'">🏠 الاختبار العادي</button>
+    </div>
+
+    <div class="content">
+        <div id="lessons-panel" class="panel active">
+            <div class="progress-summary">
+                <span id="progress-label">التقدم: تم اجتياز 0 من 6 دروس</span>
+                <span style="font-size:12.5px; color:var(--muted);">شرط الانتقال للدرس التالي: 7/10 فأكثر</span>
+            </div>
+
+            <div class="lessons-nav" id="lessons-nav"></div>
+            <div id="lesson-display"></div>
+        </div>
+
+        <div id="exam-panel" class="panel">
+            <div id="exam-lock-msg" class="alert-box error" style="display:block; text-align:center;">
+                🔒 هذا الاختبار مغلق حالياً. يجب اجتياز جميع الدروس الستة (حتى باب الحجب) أولاً لفتح اختبار الشهادة!
+            </div>
+
+            <div id="exam-start-box" style="display:none; text-align:center;">
+                <h2 style="color:var(--primary);">اختبار الشهادة النهائي (متن الرحبية)</h2>
+                <p>أحسنت! لقد اجتزت جميع الدروس بنجاح. الآن أجب عن 20 سؤالاً للحصول على الشهادة الرسمية (نسبة النجاح: 70%).</p>
+                <input type="text" id="cert-student-name" class="name-input" placeholder="اكتب اسمك الكامل كما سيظهر في الشهادة...">
+                <button class="btn-primary" onclick="startFinalExam()">بدء اختبار الشهادة</button>
+            </div>
+
+            <div id="exam-quiz-box" style="display:none;">
+                <div id="exam-questions-container"></div>
+                <button class="btn-primary" onclick="submitFinalExam()">اعتماد النتيجة وإصدار الشهادة</button>
+            </div>
+
+            <div id="exam-result-box" class="alert-box" style="text-align:center;"></div>
+
+            <div class="cert-wrapper" id="cert-wrapper">
+                <div class="certificate">
+                    <div style="font-size:14px; color:#64748b; font-weight:700;">منصة الفرائض التعليمية — مدارس بلقيس النموذجية</div>
+                    <h2>شهادة إتمام واجتياز</h2>
+                    <p>تشهد إدارة المنصة بأن الطالب / الطالبة:</p>
+                    <div class="cert-name" id="cert-name-out"></div>
+                    <p>قد أتم دراسة <strong>منظومة متن الرحبية في علم الفرائض</strong> (حتى باب الحجب)<br>واجتاز جميع الاختبارات المرحلية والاختبار النهائي بدرجة: <strong id="cert-score-out"></strong></p>
+                    <p style="margin-top:20px; font-size:13.5px; color:#475569;">إعداد وإشراف: <strong>بكيل طه مهدي</strong> — التاريخ: <span id="cert-date-out"></span></p>
+                </div>
+                <button class="btn-primary btn-gold no-print" onclick="window.print()">🖨️ طباعة الشهادة / حفظ كـ PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        إعداد وتصميم: <strong>بكيل طه مهدي</strong> — طلاب مدارس بلقيس النموذجية
+    </div>
+</div>
+
+<script>
+const LESSONS = [
+    {
+        title: "الدرس 1: أسباب الميراث وموانعه",
+        verse: "أسبابُ ميراثِ الوَرَى ثلاثةُ ** كُلٌّ يُفيدُ رَبَّهُ الوِرَاثَةُ<br>وهي نِكاحٌ وولاءٌ ونَسَبْ ** ما بعدَهُنَّ للمَواريثِ سَبَبْ<br>ويَمْنَعُ الشَّخْصَ مِنَ المِيراثِ ** واحِدَةٌ مِنْ عِلَلٍ ثَلاثِ<br>رِقٌّ وَقَتْلٌ وَاخْتِلافُ دِينِ ** فافْهَمْ فَلَيْسَ الشَّكُّ كَالْيَقِينِ",
+        body: `
+            <p><strong>أسباب الإرث ثلاثة:</strong> النكاح (الزواج الصحيح)، والولاء (عتق الرقيق)، والنسب (القرابة).</p>
+            <p><strong>موانع الإرث المتفق عليها ثلاثة:</strong> الرق، والقتل، واختلاف الدين.</p>
+        `,
+        madhahib: `
+            <h4>⚖️ أقوال المذاهب الأربعة في «القتل المانع من الإرث» والراجح:</h4>
+            <p>• <strong>الحنفية:</strong> القتل المانع هو القتل الذي يوجب القود أو الكفارة (العمد، وشبه العمد، والخطأ)، ولا يُمنع القتل بالتسبب.</p>
+            <p>• <strong>المالكية:</strong> يمنع القتل العمد العدوان فقط، أما الخطأ فلا يمنع من الميراث من أصل المال (وإنما يمنع من الدية).</p>
+            <p>• <strong>الشافعية:</strong> يمنع كل قتل مطلقاً ولو كان بحق أو من صبي أو مجنون (على المذهب).</p>
+            <p>• <strong>الحنابلة:</strong> يمنع كل قتل بغير حق (العمد، وشبه العمد، والخطأ) إذا كان مضموناً بقصاص أو دية أو كفارة.</p>
+            <span class="rajih-badge">✓ الراجح:</span> أن القتل المانع من الإرث هو القتل بغير حق (خاصة العمد العدوان لقاعدة «من استعجل الشيء قبل أوانه عوقب بحرمانه»)، وأما قتل الخطأ المحض فقريب من قول المالكية في عدم الحرمان من أصل التركة على قول جمع من المحققين.
+        `,
+        quiz: [
+            { q: "كم عدد أسباب الإرث المتفق عليها في متن الرحبية؟", opts: ["ثلاثة", "أربعة", "خمسة"], a: 0 },
+            { q: "أي من التالي ليس من أسباب الإرث؟", opts: ["النكاح", "الجوار والصداقة", "النسب"], a: 1 },
+            { q: "ما هو «الولاء» في أسباب الإرث؟", opts: ["القرابة بالدم", "الزواج الصحيح", "صلة بسبب العتق"], a: 2 },
+            { q: "كم عدد موانع الإرث المذكورة في الأبيات؟", opts: ["اثنان", "ثلاثة", "ستة"], a: 1 },
+            { q: "هل يرث المسلم من الكافر أو العكس؟", opts: ["نعم مطلقاً", "لا، لاختلاف الدين", "يرث النصف فقط"], a: 1 },
+            { q: "أي مذهب ذهب إلى أن قتل الخطأ لا يمنع الميراث من أصل المال؟", opts: ["المالكية", "الشافعية", "الحنفية"], a: 0 },
+            { q: "من الذي ذهب إلى أن القتل يمنع مطلقاً ولو كان بحق في المعتمد؟", opts: ["المالكية", "الشافعية", "الحنابلة"], a: 1 },
+            { q: "هل يثبت التوارث بعقد النكاح الصحيح قبل الدخول؟", opts: ["نعم يثبت", "لا يثبت", "يثبت للزوج فقط"], a: 0 },
+            { q: "القاعدة الفقهية التي يستدل بها في حرمان القاتل العمد هي:", opts: ["الضرورات تبيح المحظورات", "من استعجل الشيء قبل أوانه عوقب بحرمانه", "المشقة تجلب التيسير"], a: 1 },
+            { q: "معنى قول الناظم «واختلاف دين» أي:", opts: ["اختلاف المذهب الفقهي", "أن يكون المورث مسلماً والوارث كافراً أو العكس", "اختلاف البلد"], a: 1 }
+        ]
+    },
+    {
+        title: "الدرس 2: الوارثون من الرجال والنساء",
+        verse: "والوارثون مِنَ الرِّجالِ عَشَرَة ** أسماؤُهُمْ معروفةٌ مُشْتَهَرَة<br>الابنُ وابنُ الابنِ مَهما نَزَلا ** والأبُ والجَدُّ لَهُ وإنْ عَلا<br>والوارِثاتُ مِنَ النِّساءِ سَبْعُ ** لمْ يُعْطَ أُنْثى غَيْرَهُنَّ الشَّرْعُ",
+        body: `
+            <p><strong>الوارثون من الرجال (10 إجمالاً، 15 تفصيلاً):</strong> الابن، ابن الابن، الأب، الجد لأب، الأخ (شقيق/لأب/لأم)، ابن الأخ (شقيق/لأب)، العم (شقيق/لأب)، ابن العم (شقيق/لأب)، الزوج، المعتق.</p>
+            <p><strong>الوارثات من النساء (7 إجمالاً، 10 تفصيلاً):</strong> البنت، بنت الابن، الأم، الجدة (لأم/لأب)، الأخت (شقيقة/لأب/لأم)، الزوجة، المعتقة.</p>
+        `,
+        madhahib: `
+            <h4>⚖️ أقوال المذاهب الأربعة في «الجدّات الوارثات» والراجح:</h4>
+            <p>• <strong>المالكية:</strong> لا تورّث إلا جدتان فقط: أم الأم وإن علت، وأم الأب وإن علت.</p>
+            <p>• <strong>الشافعية والحنابلة (والحنفية في الأصح):</strong> يورّثون ثلاث جدات: أم الأم، وأم الأب، وأم أبي الأب (أو كل جدة لم تدلِ بذكر بين أنثيين عند الحنفية).</p>
+            <span class="rajih-badge">✓ الراجح:</span> توريث الثلاث جدات (أم الأم، أم الأب، أم أبي الأب)، لأنهن يشتركن في السدس إذا اجتمعن واستوين في الدرجة، وإلا فالقربى تحجب البعدى.
+        `,
+        quiz: [
+            { q: "كم عدد الوارثين من الرجال إجمالاً؟", opts: ["سبعة", "عشرة", "اثنا عشر"], a: 1 },
+            { q: "كم عدد الوارثات من النساء إجمالاً؟", opts: ["سبع", "عشر", "خمس"], a: 0 },
+            { q: "هل يرث (ابن البنت) مع أصحاب الفروض والعصبات؟", opts: ["نعم", "لا، هو من ذوي الأرحام", "يرث النصف"], a: 1 },
+            { q: "هل ترث (العمة أو الخالة) في الفرائض الأساسية؟", opts: ["نعم", "لا، من ذوي الأرحام", "ترث السدس"], a: 1 },
+            { q: "من الذي يرث من الإخوة بالفرض لا بالتعصيب؟", opts: ["الأخ الشقيق", "الأخ لأب", "الأخ لأم"], a: 2 },
+            { q: "أي مذهب يقصر الإرث على جدتين فقط (أم الأم وأم الأب)؟", opts: ["المالكية", "الشافعية", "الحنابلة"], a: 0 },
+            { q: "الزوجة هل هي من الوارثات بالفرض أم بالتعصيب؟", opts: ["بالفرض دائماً", "بالتعصيب", "بالرحم"], a: 0 },
+            { q: "الوارثون من الرجال بالتفصيل عددهم:", opts: ["10", "15", "20"], a: 1 },
+            { q: "الوارثات من النساء بالتفصيل عددهن:", opts: ["7", "10", "12"], a: 1 },
+            { q: "ما القول الراجح في عدد الجدات الوارثات؟", opts: ["جدة واحدة", "ثلاث جدات (أم الأم وأم الأب وأم أبي الأب)", "خمس جدات"], a: 1 }
+        ]
+    },
+    {
+        title: "الدرس 3: الفروض المقدرة وأصحاب النصف",
+        verse: "فاعْلَمْ بأنَّ الإرثَ نوعانِ هُما ** فَرْضٌ وتَعْصيبٌ على ما قُسِما<br>والفَرْضُ في نَصِّ الكتابِ سِتَّة ** لا فَرْضَ في الإرثِ سِواها البَتَّة<br>نِصْفٌ وَرُبْعٌ ثُمَّ نِصْفُ الرُّبْعِ ** وَالثُّلْثُ وَالسُّدْسُ بِنَصِّ الشَّرْعِ",
+        body: `
+            <p><strong>الفروض المقدرة في القرآن ستة:</strong> النصف (1/2)، الربع (1/4)، الثمن (1/8)، الثلثان (2/3)، الثلث (1/3)، السدس (1/6).</p>
+            <p><strong>أصحاب النصف (5):</strong> الزوج (بشرط عدم الفرع الوارث)، البنت الواحدة، بنت الابن الواحدة، الأخت الشقيقة الواحدة، الأخت لأب الواحدة.</p>
+        `,
+        madhahib: `
+            <h4>⚖️ أقوال المذاهب الأربعة في «حكم أخذ الزوج النصف مع بنت البنت»:</h4>
+            <p>• <strong>اتفاق المذاهب الأربعة (الحنفية والمالكية والشافعية والحنابلة):</strong> أن المقصود بالفرع الوارث الذي ينقل الزوج من النصف إلى الربع هو <em>أولاد الميت أو أولاد ابنه وإن نزلوا</em>، أما <strong>أولاد البنات (ذوو الأرحام)</strong> فلا ينقصون نصيب الزوج أبداً، فيأخذ الزوج النصف.</p>
+            <span class="rajih-badge">✓ الراجح:</span> محل إجماع بين المذاهب الأربعة؛ لأن بنت البنت ليست فرعاً وارثاً.
+        `,
+        quiz: [
+            { q: "كم عدد الفروض المقدرة في القرآن الكريم؟", opts: ["أربعة", "خمسة", "ستة"], a: 2 },
+            { q: "كم عدد أصحاب فرض النصف؟", opts: ["ثلاثة", "خمسة", "سبعة"], a: 1 },
+            { q: "شرط أخذ الزوج فرض النصف (1/2) هو:", opts: ["عدم الإخوة", "عدم الفرع الوارث", "عدم الأب"], a: 1 },
+            { q: "متى تأخذ البنت الواحدة النصف (1/2)؟", opts: ["إذا كانت منفردة بلا معصّب ولا مشارِكة", "إذا كان معها ابن", "إذا كان معها أخت"], a: 0 },
+            { q: "زوج وبنت بنت، كم للزوج؟", opts: ["الربع", "النصف", "الثلث"], a: 1 },
+            { q: "متى تأخذ الأخت لأب النصف؟", opts: ["عند عدم الفرع الوارث والأصل الذكر والأشقاء والمعصّب والمشارِك", "مع وجود البنت", "مع وجود الأب"], a: 0 },
+            { q: "ما هو «نصف الربع» المذكور في البيت؟", opts: ["السدس", "الثمن", "الثلث"], a: 1 },
+            { q: "أي الفروض التالية ليس من الفروض الستة؟", opts: ["الخُمس (1/5)", "السدس (1/6)", "الثلثان (2/3)"], a: 0 },
+            { q: "هل يأخذ الزوج النصف مع وجود ابن الابن؟", opts: ["نعم", "لا، يأخذ الربع", "يحجب"], a: 1 },
+            { q: "ما حكم أخذ الزوج النصف مع وجود أولاد البنات عند المذاهب الأربعة؟", opts: ["خلاف قوي", "اتفاق على أخذه النصف", "يأخذ الثمن"], a: 1 }
+        ]
+    },
+    {
+        title: "الدرس 4: أصحاب الربع والثمن والثلثين",
+        verse: "والرُّبْعُ فَرْضُ الزَّوْجِ إنْ كانَ مَعَهْ ** مِنْ وَلَدِ الزَّوْجَةِ مَنْ قَدْ مَنَعَهْ<br>وَهُوَ لِكُلِّ زَوْجَةٍ أَوْ أَكْثَرا ** مَعَ عَدَمِ الأوْلادِ فِيمَا قُدِّرا<br>والثُّمْنُ للزَّوْجَةِ والزَّوْجاتِ ** مَعَ البَنينَ أوْ مَعَ البَناتِ",
+        body: `
+            <p><strong>أصحاب الربع (2):</strong> الزوج (مع الفرع الوارث)، الزوجة أو الزوجات (عند عدم الفرع الوارث).</p>
+            <p><strong>أصحاب الثمن (1):</strong> الزوجة أو الزوجات (مع وجود الفرع الوارث).</p>
+            <p><strong>أصحاب الثلثين (4):</strong> البنتان فأكثر، بنتا الابن فأكثر، الأختان الشقيقتان فأكثر، الأختان لأب فأكثر (بشرط عدم المعصّب).</p>
+        `,
+        madhahib: `
+            <h4>⚖️ أقوال المذاهب في «الزوجة المطلقة في مرض الموت المخوف» (فراراً من الإرث):</h4>
+            <p>• <strong>الحنفية:</strong> ترث إذا مات الزوج وهي في العدة.</p>
+            <p>• <strong>المالكية:</strong> ترث مطلقاً ولو خرجت من العدة وتزوجت غيره (سداً للذريعة).</p>
+            <p>• <strong>الشافعية:</strong> لا ترث إن كان الطلاق بائناً وانقطعت الزوجية.</p>
+            <p>• <strong>الحنابلة:</strong> ترث ما لم تتزوج أو ترتد، وإن انقضت العدة.</p>
+            <span class="rajih-badge">✓ الراجح:</span> قول الجمهور (الحنفية والحنابلة) بتوريثها معاملةً للزوج بنقيض قصده، وأقوى ما يقيّد به ألا تكون قد تزوجت بغيره.
+        `,
+        quiz: [
+            { q: "من هم أصحاب فرض الثمن (1/8)؟", opts: ["الزوج", "الزوجة أو الزوجات مع الفرع الوارث", "البنات"], a: 1 },
+            { q: "إذا توفي رجل عن أربع زوجات وابن، فما نصيب الزوجات؟", opts: ["لكل واحدة الثمن", "يشتركن جميعاً في الثمن (1/8)", "يشتركن في الربع"], a: 1 },
+            { q: "كم عدد أصحاب فرض الثلثين (2/3)؟", opts: ["اثنان", "ثلاثة", "أربعة"], a: 2 },
+            { q: "هل يرث أحد من الذكور فرض الثلثين؟", opts: ["نعم، الإخوة", "لا، الثلثان للنساء فقط", "يرثه الأب"], a: 1 },
+            { q: "ما فرض الزوج مع وجود بنت؟", opts: ["النصف", "الربع", "الثمن"], a: 1 },
+            { q: "ما فرض الزوجة عند عدم الفرع الوارث؟", opts: ["النصف", "الربع", "الثمن"], a: 1 },
+            { q: "بنتان وأب، كم للبنتين؟", opts: ["النصف", "الثلثان", "الثلث"], a: 1 },
+            { q: "أي مذهب يرى عدم توريث المطلقة بائناً في مرض الموت مطلقاً؟", opts: ["المالكية", "الشافعية", "الحنابلة"], a: 1 },
+            { q: "أي مذهب يرى توريث المطلقة في مرض الموت ولو تزوجت بغيره؟", opts: ["المالكية", "الحنفية", "الشافعية"], a: 0 },
+            { q: "مع وجود الابن، هل ترث البنتان الثلثين؟", opts: ["نعم", "لا، يعصبهما الابن للذكر مثل حظ الأنثيين", "ترثان السدس"], a: 1 }
+        ]
+    },
+    {
+        title: "الدرس 5: أصحاب الثلث والسدس",
+        verse: "وَالثُّلْثُ فَرْضُ الأمِّ حَيْثُ لا وَلَدْ ** وَلا مِنَ الإخْوَةِ جَمْعٌ ذُو عَدَدْ<br>وَهُوَ للاثْنَيْنِ أوِ الثِّنْتَيْنِ ** مِنْ وَلَدِ الأمِّ بِغَيْرِ مَيْنِ<br>والسُّدْسُ فَرْضُ سَبْعَةٍ مِنَ الْعَدَدْ ** أبٍ وأُمٍّ ثُمَّ بِنْتِ ابْنٍ وَجَدّ",
+        body: `
+            <p><strong>أصحاب الثلث (2):</strong> الأم (عند عدم الفرع الوارث وعدم جمع من الإخوة)، والاثنان فأكثر من أولاد الأم (الإخوة/الأخوات لأم) بالتساوي.</p>
+            <p><strong>أصحاب السدس (7):</strong> الأب، الأم، الجد لأب، الجدة، بنت الابن (مع البنت)، الأخت لأب (مع الشقيقة)، الواحد من أولاد الأم.</p>
+        `,
+        madhahib: `
+            <h4>⚖️ أقوال المذاهب الأربعة في «المسألتين العمريتين» (زوج/زوجة + أم + أب):</h4>
+            <p>• <strong>الجمهور (المالكية والشافعية والحنابلة والحنفية):</strong> تأخذ الأم فيها <strong>ثلث الباقي</strong> بعد فرض الزوج أو الزوجة، حتى لا تزيد الأم على الأب في نصيبها.</p>
+            <p>• <strong>مذهب ابن عباس رضي الله عنهما:</strong> تأخذ الأم ثلث جميع المال.</p>
+            <span class="rajih-badge">✓ الراجح:</span> قول المذاهب الأربعة (الجمهور) بأن للأم ثلث الباقي، وهو قضاء عمر بن الخطاب رضي الله عنه واتفق عليه الصحابة بعده.
+        `,
+        quiz: [
+            { q: "ما شرط أخذ الأم الثلث كاملاً؟", opts: ["عدم الفرع الوارث وعدم جمع من الإخوة", "عدم الزوج", "عدم الأب"], a: 0 },
+            { q: "أقل جمع من الإخوة ينقص نصيب الأم من الثلث إلى السدس هو:", opts: ["واحد", "اثنان فأكثر", "ثلاثة فأكثر"], a: 1 },
+            { q: "كيف يقتسم الأخ لأم والأخت لأم الثلث؟", opts: ["للذكر مثل حظ الأنثيين", "بالتساوي بين الذكر والأنثى", "للأخ الكل"], a: 1 },
+            { q: "كم عدد أصحاب فرض السدس؟", opts: ["خمسة", "ستة", "سبعة"], a: 2 },
+            { q: "في (بنت + بنت ابن + عم)، ما فرض بنت الابن؟", opts: ["النصف", "السدس تكملة للثلثين", "الثلث"], a: 1 },
+            { q: "في (أخت شقيقة + أخت لأب + عم)، ما فرض الأخت لأب؟", opts: ["السدس تكملة للثلثين", "النصف", "محجوبة"], a: 0 },
+            { q: "في المسألة العمرية (زوج + أم + أب)، كم تأخذ الأم على الراجح؟", opts: ["ثلث جميع المال", "ثلث الباقي (وهو السدس)", "النصف"], a: 1 },
+            { q: "من الذي خالف الجمهور في المسألتين العمريتين؟", opts: ["ابن عباس رضي الله عنهما", "الأئمة الأربعة", "أبو بكر الصديق"], a: 0 },
+            { q: "هل يرث الإخوة لأم مع وجود الأب؟", opts: ["نعم", "لا، يحجبهم الأب", "يرثون النصف"], a: 1 },
+            { q: "ما نصيب الواحد من أولاد الأم عند عدم الحاجب؟", opts: ["الثلث", "السدس", "الربع"], a: 1 }
+        ]
+    },
+    {
+        title: "الدرس 6: باب الحجب (ختام الدروس الأساسية)",
+        verse: "وَالْجَدُّ مَحْجُوبٌ عَنِ المِيراثِ ** بِالأبِ فِي أَحْوَالِهِ الثَّلاثِ<br>وَتَسْقُطُ الجَدَّاتُ مِنْ كُلِّ جِهَهْ ** بِالأُمِّ فَافْهَمْهُ وَقِسْ مَا أَشْبَهَهْ<br>وَهَكَذا ابْنُ الابْنِ بِابْنٍ قَدْ هَلَكْ ** فَاعْمَلْ بِذَاكَ وَاتْرُكَنْ مَنْ قَدْ شَكَّ",
+        body: `
+            <p><strong>تعريف الحجب:</strong> منع شخصٍ معيّن من كل الميراث (<strong>حجب حرمان</strong>) أو من بعضه (<strong>حجب نقصان</strong>) لوجود شخص أقرب منه.</p>
+            <p><strong>الستة الذين لا يُحجبون حجب حرمان أبداً:</strong> الأب، الأم، الابن، البنت، الزوج، الزوجة.</p>
+            <p><strong>أهم قواعد الحجب:</strong></p>
+            <p>• كل من أدلى إلى الميت بواسطة، حجبَته تلك الواسطة (كالجد مع الأب، والجدات مع الأم، وابن الابن مع الابن) إلا الإخوة لأم فإنهم يرثون مع الأم.</p>
+            <p>• الأقرب جهة يحجب الأبعد، وفي الجهة الواحدة الأقرب درجة يحجب الأبعد، وفي الدرجة الواحدة الأقوى قرابة (الشقيق) يحجب الأضعف (لأب).</p>
+        `,
+        madhahib: `
+            <h4>⚖️ أقوال المذاهب الأربعة في «حجب الإخوة الأشقاء ولأب بالجد لأب» والراجح:</h4>
+            <p>• <strong>الحنفية (وقول أبي بكر الصديق رضي الله عنه):</strong> أن <strong>الجد يحجب جميع الإخوة</strong> (الأشقاء ولأب ولأم) كما يحجبهم الأب تماماً؛ لأن الجد بمنزلة الأب.</p>
+            <p>• <strong>المالكية والشافعية والحنابلة (وقول زيد بن ثابت رضي الله عنه):</strong> أن <strong>الجد لا يحجب الإخوة الأشقاء ولأب</strong>، بل يشاركهم (مقاسمةً أو بثلث الباقي أو بسدس الجميع، الأحظ له).</p>
+            <span class="rajih-badge">✓ الراجح:</span> قول أبي حنيفة وأبي بكر الصديق رضي الله عنه (حجب الإخوة بالجد) لقوة الدليل (لأن الجد يُسمى أباً في القرآن)، وهو اختيار شيخ الإسلام ابن تيمية رحمه الله. ومع ذلك فمذهب الجمهور (المقاسمة) معمول به في كثير من المحاكم الشرعية.
+        `,
+        quiz: [
+            { q: "ما الفرق بين حجب الحرمان وحجب النقصان؟", opts: ["الأول منع من كل الميراث والثاني من بعضه", "لا فرق بينهما", "الأول خاص بالذكور"], a: 0 },
+            { q: "كم عدد الورثة الذين لا يسقطون حجب حرمان أبداً؟", opts: ["أربعة", "ستة", "ثمانية"], a: 1 },
+            { q: "أي من التالي يُعد من الستة الذين لا يُحجبون حرماناً؟", opts: ["الأخ الشقيق", "الجد", "الأب"], a: 2 },
+            { q: "من الذي يحجب الجدات من كل جهة؟", opts: ["الأب", "الأم", "الزوج"], a: 1 },
+            { q: "من الذي يحجب (ابن الابن) حجب حرمان؟", opts: ["الابن الأعلى منه", "البنت", "العم"], a: 0 },
+            { q: "القاعدة تقول: كل من أدلى بواسطة حجبته تلك الواسطة، ويُستثنى من ذلك:", opts: ["الأخ الشقيق", "الإخوة لأم (يرثون مع الأم)", "الجد مع الأب"], a: 1 },
+            { q: "الأخ الشقيق يحجب الأخ لأب لقاعدة:", opts: ["الجهة", "الدرجة", "قوة القرابة"], a: 2 },
+            { q: "من الذي ذهب إلى أن الجد يحجب الإخوة الأشقاء ولأب كالأب؟", opts: ["الحنفية وأبو بكر الصديق", "الشافعية", "المالكية"], a: 0 },
+            { q: "مذهب المالكية والشافعية والحنابلة في (الجد مع الإخوة الأشقاء) هو:", opts: ["حجب الإخوة", "مقاسمة الجد للإخوة أو إعطاؤه الأحظ له", "حجب الجد"], a: 1 },
+            { q: "هل يحجب الأخ الشقيق (الأخ لأم)؟", opts: ["نعم", "لا، الأخ الشقيق لا يحجب الأخ لأم", "يحجبه إذا كان معه ابن"], a: 1 }
+        ]
+    }
+];
+
+let completedLessons = JSON.parse(localStorage.getItem('rahbiyah_completed') || '[]');
+let currentLessonIdx = 0;
+let userAnswers = {};
+
+function switchTab(tab) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tab + '-panel').classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+    if (tab === 'exam') checkExamUnlock();
+}
+
+function renderLessonsNav() {
+    const nav = document.getElementById('lessons-nav');
+    nav.innerHTML = '';
+    document.getElementById('progress-label').textContent = `التقدم: تم اجتياز ${completedLessons.length} من ${LESSONS.length} دروس`;
+
+    LESSONS.forEach((l, i) => {
+        const isCompleted = completedLessons.includes(i);
+        const isUnlocked = (i === 0) || completedLessons.includes(i - 1);
+        const btn = document.createElement('button');
+        btn.className = 'lesson-step';
+        if (i === currentLessonIdx) btn.classList.add('current');
+        else if (isCompleted) btn.classList.add('completed');
+        else if (isUnlocked) btn.classList.add('unlocked');
+        else btn.classList.add('locked');
+
+        btn.innerHTML = (isCompleted ? '✅ ' : (isUnlocked ? '📖 ' : '🔒 ')) + `درس ${i + 1}`;
+        btn.onclick = () => {
+            if (!isUnlocked) {
+                alert('يجب اجتياز الدرس السابق أولاً (7 من 10 على الأقل) لفتح هذا الدرس.');
+                return;
+            }
+            currentLessonIdx = i;
+            userAnswers = {};
+            renderLessonsNav();
+            renderLessonContent(i);
+        };
+        nav.appendChild(btn);
+    });
+}
+
+function renderLessonContent(i) {
+    const l = LESSONS[i];
+    const display = document.getElementById('lesson-display');
+    let qHtml = '';
+    l.quiz.forEach((qItem, qIdx) => {
+        let optsHtml = qItem.opts.map((opt, oIdx) => `
+            <button class="mini-opt" id="opt-${qIdx}-${oIdx}" onclick="selectMiniOpt(${qIdx}, ${oIdx})">${opt}</button>
+        `).join('');
+        qHtml += `
+            <div class="mini-q">
+                <div class="mini-q-title">${qIdx + 1}. ${qItem.q}</div>
+                ${optsHtml}
+            </div>
+        `;
+    });
+
+    const isDone = completedLessons.includes(i);
+    display.innerHTML = `
+        <div class="lesson-card">
+            <h3>${l.title} ${isDone ? '<span style="color:#1e8e4e;font-size:14px;">(تم الاجتياز ✅)</span>' : ''}</h3>
+            <div class="verse-box">${l.verse}</div>
+            ${l.body}
+            <div class="madhahib-box">${l.madhahib}</div>
+        </div>
+        <div class="quiz-section">
+            <h4>📝 اختبار الدرس ${i + 1} (10 أسئلة — النجاح من 7/10 لفتح الدرس التالي)</h4>
+            ${qHtml}
+            <button class="btn-primary" onclick="checkLessonQuiz(${i})">تصحيح الإجابات واجتياز الدرس</button>
+            <div id="lesson-alert" class="alert-box"></div>
+        </div>
+    `;
+}
+
+function selectMiniOpt(qIdx, oIdx) {
+    userAnswers[qIdx] = oIdx;
+    for (let k = 0; k < 3; k++) {
+        const el = document.getElementById(`opt-${qIdx}-${k}`);
+        if (el) el.classList.remove('selected');
+    }
+    document.getElementById(`opt-${qIdx}-${oIdx}`).classList.add('selected');
+}
+
+function checkLessonQuiz(i) {
+    const l = LESSONS[i];
+    if (Object.keys(userAnswers).length < l.quiz.length) {
+        const alertEl = document.getElementById('lesson-alert');
+        alertEl.className = 'alert-box error';
+        alertEl.textContent = 'الرجاء الإجابة على جميع الأسئلة الـ 10 أولاً قبل التصحيح.';
+        return;
+    }
+
+    let score = 0;
+    l.quiz.forEach((qItem, qIdx) => {
+        const chosen = userAnswers[qIdx];
+        const correctEl = document.getElementById(`opt-${qIdx}-${qItem.a}`);
+        if (chosen === qItem.a) {
+            score++;
+            correctEl.classList.add('correct');
+        } else {
+            document.getElementById(`opt-${qIdx}-${chosen}`).classList.add('wrong');
+            correctEl.classList.add('correct');
+        }
+    });
+
+    const alertEl = document.getElementById('lesson-alert');
+    if (score >= 7) {
+        if (!completedLessons.includes(i)) {
+            completedLessons.push(i);
+            localStorage.setItem('rahbiyah_completed', JSON.stringify(completedLessons));
+        }
+        alertEl.className = 'alert-box success';
+        if (i + 1 < LESSONS.length) {
+            alertEl.innerHTML = `🎉 ممتاز! حصلت على <strong>${score} من 10</strong> وتم فتح الدرس التالي. <button class="btn-primary" style="margin-top:8px;" onclick="goToLesson(${i + 1})">الانتقال للدرس ${i + 2} ⬅️</button>`;
+        } else {
+            alertEl.innerHTML = `🎉 مبارك! حصلت على <strong>${score} من 10</strong> وأتممت جميع الدروس حتى باب الحجب! <button class="btn-primary btn-gold" style="margin-top:8px;" onclick="switchTab('exam')">الانتقال لاختبار الشهادة النهائي 🎓</button>`;
+        }
+        renderLessonsNav();
+    } else {
+        alertEl.className = 'alert-box error';
+        alertEl.textContent = `حصلت على ${score} من 10. المطلوب 7 من 10 على الأقل. راجع الدرس وحاول مرة أخرى!`;
+    }
+}
+
+function goToLesson(idx) {
+    currentLessonIdx = idx;
+    userAnswers = {};
+    renderLessonsNav();
+    renderLessonContent(idx);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let examQuestions = [];
+let examAnswers = {};
+
+function checkExamUnlock() {
+    const unlocked = completedLessons.length >= LESSONS.length;
+    document.getElementById('exam-lock-msg').style.display = unlocked ? 'none' : 'block';
+    document.getElementById('exam-start-box').style.display = unlocked ? 'block' : 'none';
+}
+
+function startFinalExam() {
+    const name = document.getElementById('cert-student-name').value.trim();
+    if (!name) { alert('الرجاء كتابة اسمك الكامل أولاً.'); return; }
+    let pool = [];
+    LESSONS.forEach(l => pool.push(...l.quiz));
+    examQuestions = pool.sort(() => Math.random() - 0.5).slice(0, 20);
+    examAnswers = {};
+
+    document.getElementById('exam-start-box').style.display = 'none';
+    document.getElementById('exam-quiz-box').style.display = 'block';
+    const cont = document.getElementById('exam-questions-container');
+    cont.innerHTML = examQuestions.map((qItem, idx) => `
+        <div class="mini-q">
+            <div class="mini-q-title">${idx + 1}. ${qItem.q}</div>
+            ${qItem.opts.map((o, oIdx) => `
+                <button class="mini-opt" id="ex-${idx}-${oIdx}" onclick="selectExamOpt(${idx}, ${oIdx})">${o}</button>
+            `).join('')}
+        </div>
+    `).join('');
+}
+
+function selectExamOpt(qIdx, oIdx) {
+    examAnswers[qIdx] = oIdx;
+    for (let k = 0; k < 3; k++) {
+        const el = document.getElementById(`ex-${qIdx}-${k}`);
+        if (el) el.classList.remove('selected');
+    }
+    document.getElementById(`ex-${qIdx}-${oIdx}`).classList.add('selected');
+}
+
+function submitFinalExam() {
+    if (Object.keys(examAnswers).length < 20) {
+        alert('الرجاء الإجابة على جميع الأسئلة الـ 20 أولاً.');
+        return;
+    }
+    let score = 0;
+    examQuestions.forEach((qItem, idx) => {
+        if (examAnswers[idx] === qItem.a) score++;
+    });
+    const pct = Math.round((score / 20) * 100);
+    const resBox = document.getElementById('exam-result-box');
+    document.getElementById('exam-quiz-box').style.display = 'none';
+
+    if (pct >= 70) {
+        resBox.className = 'alert-box success';
+        resBox.style.display = 'block';
+        resBox.textContent = `مبارك! اجتزت اختبار الشهادة بدرجة ${score}/20 (${pct}%).`;
+        document.getElementById('cert-name-out').textContent = document.getElementById('cert-student-name').value.trim();
+        document.getElementById('cert-score-out').textContent = `${score} من 20 (${pct}%)`;
+        document.getElementById('cert-date-out').textContent = new Date().toLocaleDateString('ar-YE');
+        document.getElementById('cert-wrapper').style.display = 'block';
+    } else {
+        resBox.className = 'alert-box error';
+        resBox.style.display = 'block';
+        resBox.innerHTML = `حصلت على ${score}/20 (${pct}%). المطلوب 70% فأكثر. <button class="btn-primary" onclick="location.reload()">إعادة المحاولة</button>`;
+    }
+}
+
+renderLessonsNav();
+renderLessonContent(0);
+عن</script>
+</body>
+</html>
