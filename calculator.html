@@ -44,7 +44,6 @@
         }
         .header h1 { margin: 0; font-size: 22px; }
         .header p { margin: 6px 0 0; font-size: 13.5px; color: rgba(255,255,255,0.92); }
-
         .tabs {
             display: flex;
             background: #f4f8f6;
@@ -68,7 +67,6 @@
         }
         .tab-btn.active { background: var(--primary); color: #fff; }
         .content { padding: 20px 16px; }
-
         .input-group { margin-bottom: 14px; }
         .input-group label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--primary); }
         input[type="number"], input[type="text"] {
@@ -174,8 +172,6 @@
             font-size: 13px;
             color: #475569;
         }
-
-        /* تنسيق الطباعة والحفظ كـ PDF جميل */
         @media print {
             body { background: #fff !important; padding: 0; }
             .container { box-shadow: none !important; border: none !important; max-width: 100%; }
@@ -263,9 +259,21 @@ function addHeirRow(defaultName = '', defaultCount = 1) {
     row.className = 'heir-row';
     row.innerHTML = `
         <input type="text" list="heirs-dl" class="heir-name" placeholder="اكتب الصفة (زوج، أم، ابن، خال...)" value="${defaultName}">
-        <input type="number" class="heir-count" min="1" value="${defaultCount}" placeholder="العدد">
+        <input type="number" class="heir-count" min="1" step="1" value="${defaultCount}" placeholder="العدد">
         <button class="btn-remove" onclick="this.parentElement.remove()">✕</button>
     `;
+    const nameInput = row.querySelector('.heir-name');
+    const countInput = row.querySelector('.heir-count');
+    const fix = () => {
+        countInput.value = countInput.value.replace(/[^0-9]/g, '');
+        if (countInput.value === '') return;
+        let n = parseInt(countInput.value, 10);
+        if (n < 1) n = 1;
+        if (nameInput.value.trim() === 'زوجة' && n > 4) n = 4;
+        countInput.value = n;
+    };
+    countInput.addEventListener('input', fix);
+    nameInput.addEventListener('input', fix);
     list.appendChild(row);
 }
 
@@ -285,7 +293,8 @@ function calculateInheritance() {
     const counts = {};
     document.querySelectorAll('.heir-row').forEach(r => {
         const name = r.querySelector('.heir-name').value.trim();
-        const cnt = parseInt(r.querySelector('.heir-count').value) || 0;
+        let cnt = parseInt(r.querySelector('.heir-count').value, 10) || 0;
+        if (name === 'زوجة' && cnt > 4) cnt = 4;
         if (name && cnt > 0) {
             counts[name] = (counts[name] || 0) + cnt;
         }
